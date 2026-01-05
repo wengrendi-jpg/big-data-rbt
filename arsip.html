@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsip Dokumen - BIG DATA RBT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
+            --secondary: #1e293b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --dark: #334155;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --border: #cbd5e1;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+        
+        /* SIDEBAR MINIMALIS */
+        .sidebar {
+            width: 80px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 100;
+            border-right: 1px solid rgba(203, 213, 225, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 25px 0;
+        }
+        
+        .logo-mini {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .logo-mini i {
+            font-size: 28px;
+            color: var(--primary);
+            background: #f0f9ff;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+        
+        .nav-vertical {
+            list-style: none;
+            width: 100%;
+        }
+        
+        .nav-vertical a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px 0;
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 11px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-vertical a:hover,
+        .nav-vertical a.active {
+            color: var(--primary);
+            background: rgba(14, 165, 233, 0.05);
+        }
+        
+        .nav-vertical a.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 30px;
+            background: var(--primary);
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .nav-vertical i {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 80px;
+            padding: 0;
+            min-height: 100vh;
+        }
+        
+        /* HEADER MODERN */
+        .header-modern {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 20px 30px;
+            border-bottom: 1px solid rgba(203, 213, 225, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+        
+        .page-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .title-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .title-text h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .title-text p {
+            font-size: 13px;
+            color: var(--gray);
+            margin-top: 3px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-badge {
+            background: #f0f9ff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+        }
+        
+        /* STATS BAR */
+        .stats-bar {
+            display: flex;
+            gap: 15px;
+            padding: 20px 30px;
+            overflow-x: auto;
+        }
+        
+        .stat-mini {
+            background: white;
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            min-width: 150px;
+            border: 1px solid var(--gray-light);
+            box-shadow: var(--shadow);
+        }
+        
+        .stat-mini .value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--secondary);
+            display: block;
+        }
+        
+        .stat-mini .label {
+            font-size: 12px;
+            color: var(--gray);
+            display: block;
+        }
+        
+        /* TOOLBAR */
+        .toolbar-modern {
+            padding: 0 30px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .search-box-modern {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+        
+        .search-box-modern input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            background: white;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .search-box-modern input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+        
+        .search-box-modern i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+        
+        .btn-modern {
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary-modern {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+        }
+        
+        .btn-primary-modern:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(14, 165, 233, 0.35);
+        }
+        
+        /* FILTER CHIPS */
+        .filter-chips {
+            display: flex;
+            gap: 10px;
+            padding: 0 30px 20px;
+            flex-wrap: wrap;
+        }
+        
+        .chip {
+            padding: 8px 16px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .chip:hover,
+        .chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* DOCUMENTS GRID - CARD STYLE */
+        .documents-container {
+            padding: 0 30px 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .document-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-light);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .document-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .doc-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .doc-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: white;
+        }
+        
+        .doc-badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .badge-pdf { background: #fee2e2; color: #dc2626; }
+        .badge-doc { background: #dbeafe; color: #1d4ed8; }
+        .badge-xls { background: #dcfce7; color: #166534; }
+        .badge-img { background: #f3e8ff; color: #7c3aed; }
+        .badge-other { background: #fef3c7; color: #92400e; }
+        .badge-link { background: #dbeafe; color: #1d4ed8; }
+        
+        .doc-content {
+            padding: 20px;
+            flex: 1;
+        }
+        
+        .doc-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .doc-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        .meta-item i {
+            width: 16px;
+            text-align: center;
+        }
+        
+        .doc-desc {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.5;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .doc-footer {
+            padding: 15px 20px;
+            border-top: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+        }
+        
+        .doc-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--gray);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .action-btn:hover:not(.disabled) {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .action-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .action-btn.disabled:hover {
+            background: white;
+            color: var(--gray);
+            border-color: var(--border);
+        }
+        
+        /* ACCESS INDICATORS */
+        .access-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 10px;
+        }
+        
+        .access-public {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .access-private {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        /* UPLOAD MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .modal-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--gray);
+            cursor: pointer;
+            padding: 5px;
+            line-height: 1;
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        /* UPLOAD TABS */
+        .upload-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .upload-tab {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray);
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .upload-tab.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .upload-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary);
+        }
+        
+        .upload-tab-content {
+            display: none;
+        }
+        
+        .upload-tab-content.active {
+            display: block;
+        }
+        
+        /* UPLOAD AREA */
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius);
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: #f0f9ff;
+        }
+        
+        .upload-icon {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        /* LINK INPUT */
+        .link-input-group {
+            margin-bottom: 20px;
+        }
+        
+        .link-input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .link-input-group small {
+            font-size: 11px;
+            color: var(--gray);
+            display: block;
+        }
+        
+        /* EMPTY STATE */
+        .empty-state {
+            text-align: center;
+            padding: 60px 30px;
+            grid-column: 1 / -1;
+        }
+        
+        .empty-icon {
+            font-size: 64px;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h3 {
+            font-size: 18px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .empty-state p {
+            color: var(--gray);
+            font-size: 14px;
+            max-width: 400px;
+            margin: 0 auto 25px;
+        }
+        
+        /* LOADING */
+        .loading {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid #e2e8f0;
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .documents-container {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 60px;
+            }
+            
+            .main-content {
+                margin-left: 60px;
+            }
+            
+            .header-modern,
+            .toolbar-modern,
+            .filter-chips,
+            .documents-container {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            
+            .stats-bar {
+                padding: 15px 20px;
+            }
+            
+            .stat-mini {
+                min-width: 120px;
+                padding: 12px 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .documents-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .toolbar-modern {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box-modern {
+                max-width: 100%;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- SIDEBAR MINIMALIS -->
+    <aside class="sidebar">
+        <div class="logo-mini">
+            <i class="fas fa-database"></i>
+        </div>
+        
+        <ul class="nav-vertical">
+            <li><a href="admin-dashboard.html" title="Dashboard"><i class="fas fa-home"></i> <span>Home</span></a></li>
+            <li><a href="admin-guru-management.html" title="Guru"><i class="fas fa-chalkboard-teacher"></i> <span>Guru</span></a></li>
+            <li><a href="admin-kelas-management.html" title="Kelas"><i class="fas fa-school"></i> <span>Kelas</span></a></li>
+            <li><a href="kasus.html" title="Kasus"><i class="fas fa-exclamation-triangle"></i> <span>Kasus</span></a></li>
+            <li><a href="arsip.html" class="active" title="Arsip"><i class="fas fa-file-alt"></i> <span>Arsip</span></a></li>
+            <li><a href="statistics.html" title="Statistik"><i class="fas fa-chart-bar"></i> <span>Stats</span></a></li>
+            <li><a href="settings.html" title="Pengaturan"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+            <li><a href="#" onclick="logout()" title="Keluar"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+        </ul>
+    </aside>
+    
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- HEADER MODERN -->
+        <header class="header-modern">
+            <div class="page-title">
+                <div class="title-icon">
+                    <i class="fas fa-archive"></i>
+                </div>
+                <div class="title-text">
+                    <h1 id="pageTitle">Arsip Dokumen Digital</h1>
+                    <p id="pageSubtitle">Kelola semua dokumen sekolah dalam satu tempat</p>
+                </div>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-badge" id="userBadge">
+                    <i class="fas fa-user-circle"></i> <span id="userName">Admin</span>
+                </div>
+                <div class="user-badge">
+                    <i class="fas fa-database"></i> <span id="storageUsed">0 MB</span>
+                </div>
+            </div>
+        </header>
+        
+        <!-- STATS BAR -->
+        <div class="stats-bar">
+            <div class="stat-mini">
+                <span class="value" id="totalDocs">0</span>
+                <span class="label">Total Dokumen</span>
+            </div>
+            <div class="stat-mini">
+                <span class="value" id="myDocs">0</span>
+                <span class="label">Dokumen Saya</span>
+            </div>
+            <div class="stat-mini">
+                <span class="value" id="totalSize">0 MB</span>
+                <span class="label">Ukuran Total</span>
+            </div>
+            <div class="stat-mini">
+                <span class="value" id="fileDocs">0</span>
+                <span class="label">File Upload</span>
+            </div>
+            <div class="stat-mini">
+                <span class="value" id="linkDocs">0</span>
+                <span class="label">Link Dokumen</span>
+            </div>
+        </div>
+        
+        <!-- TOOLBAR -->
+        <div class="toolbar-modern">
+            <div class="search-box-modern">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Cari judul, deskripsi, atau jenis dokumen...">
+            </div>
+            
+            <div class="btn-group">
+                <button class="btn-modern btn-primary-modern" onclick="openUploadModal()" id="uploadBtn">
+                    <i class="fas fa-plus"></i> Tambah Dokumen
+                </button>
+            </div>
+        </div>
+        
+        <!-- FILTER CHIPS -->
+        <div class="filter-chips">
+            <div class="chip active" onclick="filterDocuments('all')">Semua Dokumen</div>
+            <div class="chip" onclick="filterDocuments('my_docs')">
+                <i class="fas fa-user"></i> Dokumen Saya
+            </div>
+            <div class="chip" onclick="filterDocuments('files')">
+                <i class="fas fa-file-upload"></i> File Upload
+            </div>
+            <div class="chip" onclick="filterDocuments('links')">
+                <i class="fas fa-link"></i> Link Dokumen
+            </div>
+            <div class="chip" onclick="filterDocuments('recent')">
+                <i class="fas fa-clock"></i> Terbaru
+            </div>
+        </div>
+        
+        <!-- DOCUMENTS GRID -->
+        <div class="documents-container" id="documentsContainer">
+            <div class="loading" id="loadingDocs">
+                <div class="spinner"></div>
+                <p>Memuat dokumen...</p>
+            </div>
+            
+            <!-- Dokumen akan diisi oleh JavaScript -->
+        </div>
+    </main>
+    
+    <!-- UPLOAD MODAL -->
+    <div class="modal-overlay" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Tambah Dokumen Baru</div>
+                <button class="modal-close" onclick="closeUploadModal()">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- TABS -->
+                <div class="upload-tabs">
+                    <button class="upload-tab active" onclick="switchTab('file')">
+                        <i class="fas fa-file-upload"></i> Upload File
+                    </button>
+                    <button class="upload-tab" onclick="switchTab('link')">
+                        <i class="fas fa-link"></i> Tambah Link
+                    </button>
+                </div>
+                
+                <!-- FILE UPLOAD TAB -->
+                <div id="fileTab" class="upload-tab-content active">
+                    <form id="uploadForm" onsubmit="uploadDocument(event)">
+                        <div class="upload-area" id="dropArea" onclick="document.getElementById('fileInput').click()">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <h3 style="margin-bottom: 10px; color: var(--secondary);">Klik atau tarik file ke sini</h3>
+                            <p style="color: var(--gray); font-size: 14px;">PDF, Word, Excel, Gambar (maks. 10MB)</p>
+                            <input type="file" id="fileInput" style="display: none;" onchange="handleFileSelect(event)">
+                        </div>
+                        
+                        <div id="selectedFile" style="display: none; margin-bottom: 20px;">
+                            <div style="background: #f0f9ff; padding: 15px; border-radius: var(--radius);">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <i class="fas fa-file" style="color: var(--primary); margin-right: 10px;"></i>
+                                        <span id="fileName">Nama file</span>
+                                        <span id="fileSize" style="color: var(--gray); font-size: 12px; margin-left: 10px;"></span>
+                                    </div>
+                                    <button type="button" onclick="removeSelectedFile()" style="background: none; border: none; color: var(--danger); cursor: pointer;">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 8px;">
+                                Judul Dokumen *
+                            </label>
+                            <input type="text" id="docTitle" class="form-control" placeholder="Contoh: Rapor Semester 1 Kelas 6A" required style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 8px;">
+                                Deskripsi
+                            </label>
+                            <textarea id="docDesc" rows="3" placeholder="Deskripsi singkat tentang dokumen ini..." style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; resize: vertical;"></textarea>
+                        </div>
+                        
+                        <div style="display: flex; gap: 15px;">
+                            <button type="button" onclick="closeUploadModal()" class="btn-modern" style="flex: 1; background: #f1f5f9; color: var(--dark);">
+                                Batal
+                            </button>
+                            <button type="submit" class="btn-modern btn-primary-modern" style="flex: 1;" id="submitUploadBtn">
+                                <i class="fas fa-upload"></i> Upload File
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- LINK TAB -->
+                <div id="linkTab" class="upload-tab-content">
+                    <form id="linkForm" onsubmit="addLinkDocument(event)">
+                        <div class="link-input-group">
+                            <label style="display: block; font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 8px;">
+                                Judul Dokumen *
+                            </label>
+                            <input type="text" id="linkTitle" placeholder="Contoh: Google Drive - Materi Matematika" required>
+                        </div>
+                        
+                        <div class="link-input-group">
+                            <label style="display: block; font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 8px;">
+                                URL/Link *
+                            </label>
+                            <input type="url" id="linkUrl" placeholder="https://drive.google.com/..." required>
+                            <small><i class="fas fa-info-circle"></i> Link Google Drive, OneDrive, atau website lain</small>
+                        </div>
+                        
+                        <div class="link-input-group">
+                            <label style="display: block; font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 8px;">
+                                Deskripsi
+                            </label>
+                            <textarea id="linkDesc" rows="3" placeholder="Deskripsi tentang link ini..." style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; resize: vertical;"></textarea>
+                        </div>
+                        
+                        <div style="display: flex; gap: 15px;">
+                            <button type="button" onclick="closeUploadModal()" class="btn-modern" style="flex: 1; background: #f1f5f9; color: var(--dark);">
+                                Batal
+                            </button>
+                            <button type="submit" class="btn-modern btn-primary-modern" style="flex: 1;" id="submitLinkBtn">
+                                <i class="fas fa-plus"></i> Tambah Link
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FIREBASE SCRIPTS -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+    <script src="db.js"></script>
+
+    <script>
+        // VARIABEL GLOBAL
+        let allDocuments = [];
+        let currentFilter = 'all';
+        let selectedFile = null;
+        const currentUser = localStorage.getItem('currentUser') || '';
+        const userEmail = localStorage.getItem('userEmail') || '';
+        const userRole = localStorage.getItem('userRole') || 'guru';
+        const isAdmin = userRole === 'admin';
+        
+        // INISIALISASI
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set user info
+            document.getElementById('userName').textContent = currentUser || 'User';
+            
+            // Update UI berdasarkan role
+            updateUIByRole();
+            
+            // Setup drag and drop
+            setupDragAndDrop();
+            
+            // Load data realtime jika Firebase tersedia
+            if (typeof db !== 'undefined') {
+                loadDocumentsRealtime();
+            } else {
+                console.error("Firebase belum terhubung");
+                showErrorMessage();
+            }
+            
+            // Setup search
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', searchDocuments);
+            }
+        });
+        
+        // UPDATE UI BERDASARKAN ROLE
+        function updateUIByRole() {
+            const pageTitle = document.getElementById('pageTitle');
+            const pageSubtitle = document.getElementById('pageSubtitle');
+            const uploadBtn = document.getElementById('uploadBtn');
+            
+            if (isAdmin) {
+                // ADMIN: Bisa akses semua
+                pageTitle.textContent = "Arsip Dokumen - Administrator";
+                pageSubtitle.textContent = "Kelola semua dokumen sekolah (Akses Penuh)";
+                
+                // Update badge user
+                document.getElementById('userBadge').innerHTML = `
+                    <i class="fas fa-crown"></i> ${currentUser} (Admin)
+                `;
+            } else {
+                // GURU: Hanya akses terbatas
+                pageTitle.textContent = "Arsip Dokumen - " + currentUser;
+                pageSubtitle.textContent = "Lihat semua dokumen, download hanya dokumen sendiri";
+                
+                // Update badge user
+                document.getElementById('userBadge').innerHTML = `
+                    <i class="fas fa-user-circle"></i> ${currentUser} (Guru)
+                `;
+            }
+        }
+        
+        // LOAD DATA REALTIME DARI FIRESTORE - SEMUA DOKUMEN DITAMPILKAN
+        function loadDocumentsRealtime() {
+            const loadingElement = document.getElementById('loadingDocs');
+            
+            // SEMUA USER (admin dan guru) bisa melihat SEMUA dokumen
+            db.collection("dokumen").onSnapshot(
+                (snapshot) => {
+                    allDocuments = [];
+                    snapshot.forEach(doc => {
+                        const data = doc.data();
+                        data.id = doc.id;
+                        allDocuments.push(data);
+                    });
+                    
+                    // Update statistik
+                    updateStatistics();
+                    
+                    // Render dokumen
+                    renderDocuments(allDocuments);
+                    
+                    // Sembunyikan loading
+                    if (loadingElement) {
+                        loadingElement.style.display = 'none';
+                    }
+                },
+                (error) => {
+                    console.error("Error loading documents:", error);
+                    if (loadingElement) {
+                        loadingElement.innerHTML = `
+                            <div style="color: #ef4444;">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <p>Gagal memuat data: ${error.message}</p>
+                            </div>
+                        `;
+                    }
+                }
+            );
+        }
+        
+        // UPDATE STATISTIK
+        function updateStatistics() {
+            const total = allDocuments.length;
+            
+            // Dokumen saya
+            const myDocs = allDocuments.filter(d => d.uploader === currentUser).length;
+            
+            // File upload vs link
+            const fileDocs = allDocuments.filter(d => d.type && d.type !== 'link').length;
+            const linkDocs = allDocuments.filter(d => d.type === 'link').length;
+            
+            // Hitung total size (hanya dokumen file)
+            let totalSize = 0;
+            let myDocsSize = 0;
+            
+            allDocuments.forEach(doc => {
+                if (doc.size && doc.type !== 'link') {
+                    const size = parseFloat(doc.size) || 0;
+                    totalSize += size;
+                    
+                    if (doc.uploader === currentUser) {
+                        myDocsSize += size;
+                    }
+                }
+            });
+            
+            // Update UI
+            document.getElementById('totalDocs').textContent = total;
+            document.getElementById('myDocs').textContent = myDocs;
+            document.getElementById('fileDocs').textContent = fileDocs;
+            document.getElementById('linkDocs').textContent = linkDocs;
+            document.getElementById('totalSize').textContent = (totalSize / (1024 * 1024)).toFixed(2) + ' MB';
+            
+            // Update storage used (hanya dokumen saya untuk guru, semua untuk admin)
+            const storageUsed = isAdmin ? totalSize : myDocsSize;
+            document.getElementById('storageUsed').textContent = (storageUsed / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+        
+        // RENDER DOKUMEN DENGAN PERMISSION CONTROL YANG BENAR
+        function renderDocuments(documents) {
+            const container = document.getElementById('documentsContainer');
+            if (!container) return;
+            
+            // Kosongkan container (kecuali loading)
+            const loadingElement = document.getElementById('loadingDocs');
+            container.innerHTML = '';
+            if (loadingElement) {
+                container.appendChild(loadingElement);
+                loadingElement.style.display = 'none';
+            }
+            
+            if (documents.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-inbox"></i>
+                        </div>
+                        <h3>Tidak ada dokumen</h3>
+                        <p>Belum ada dokumen di sistem</p>
+                        <button class="btn-modern btn-primary-modern" onclick="openUploadModal()">
+                            <i class="fas fa-plus"></i> Tambah Dokumen Pertama
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            documents.forEach(doc => {
+                // Tentukan permission untuk dokumen ini
+                const isMyDocument = doc.uploader === currentUser;
+                const isLink = doc.type === 'link';
+                
+                // RULES PERMISSION:
+                // 1. Admin bisa semua (view, download, edit, delete)
+                // 2. Guru bisa VIEW semua dokumen
+                // 3. Guru hanya bisa DOWNLOAD dokumen sendiri
+                // 4. Guru hanya bisa EDIT/DELETE dokumen sendiri
+                
+                let canView = true; // Semua orang bisa lihat semua dokumen
+                let canDownload = isAdmin || isMyDocument || isLink; // Download hanya milik sendiri (atau link)
+                let canEdit = isAdmin || isMyDocument;
+                let canDelete = isAdmin || isMyDocument;
+                
+                // Tentukan icon dan badge berdasarkan tipe
+                let iconClass = 'fas fa-file';
+                let badgeClass = 'badge-other';
+                let badgeText = 'File';
+                
+                if (isLink) {
+                    iconClass = 'fas fa-link';
+                    badgeClass = 'badge-link';
+                    badgeText = 'Link';
+                } else if (doc.type) {
+                    if (doc.type.includes('pdf')) {
+                        iconClass = 'fas fa-file-pdf';
+                        badgeClass = 'badge-pdf';
+                        badgeText = 'PDF';
+                    } else if (doc.type.includes('word') || doc.type.includes('doc')) {
+                        iconClass = 'fas fa-file-word';
+                        badgeClass = 'badge-doc';
+                        badgeText = 'DOC';
+                    } else if (doc.type.includes('excel') || doc.type.includes('xls') || doc.type.includes('sheet')) {
+                        iconClass = 'fas fa-file-excel';
+                        badgeClass = 'badge-xls';
+                        badgeText = 'Excel';
+                    } else if (doc.type.includes('image') || doc.type.includes('jpg') || doc.type.includes('png') || doc.type.includes('jpeg')) {
+                        iconClass = 'fas fa-image';
+                        badgeClass = 'badge-img';
+                        badgeText = 'Gambar';
+                    }
+                }
+                
+                // Format tanggal
+                let uploadDate = 'Tanggal tidak tersedia';
+                if (doc.uploadDate) {
+                    const date = doc.uploadDate.toDate ? doc.uploadDate.toDate() : new Date(doc.uploadDate);
+                    uploadDate = date.toLocaleDateString('id-ID', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric'
+                    });
+                }
+                
+                // Format size (hanya untuk file, bukan link)
+                let sizeText = isLink ? 'Link Eksternal' : 'Ukuran tidak diketahui';
+                if (!isLink && doc.size) {
+                    const sizeMB = parseFloat(doc.size) / (1024 * 1024);
+                    if (sizeMB < 1) {
+                        sizeText = (parseFloat(doc.size) / 1024).toFixed(1) + ' KB';
+                    } else {
+                        sizeText = sizeMB.toFixed(1) + ' MB';
+                    }
+                }
+                
+                // Buat card HTML
+                const card = document.createElement('div');
+                card.className = 'document-card';
+                card.innerHTML = `
+                    <div class="doc-header">
+                        <div class="doc-icon" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark));">
+                            <i class="${iconClass}"></i>
+                        </div>
+                        <div class="doc-badge ${badgeClass}">${badgeText}</div>
+                    </div>
+                    
+                    <div class="doc-content">
+                        <div class="doc-title" title="${doc.title || 'Dokumen tanpa judul'}">
+                            ${doc.title || 'Dokumen tanpa judul'}
+                            ${isMyDocument ? '<span style="font-size: 10px; color: var(--primary); margin-left: 5px;">(Milik Saya)</span>' : ''}
+                        </div>
+                        
+                        <div class="doc-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-user"></i>
+                                <span>${doc.uploader || 'Unknown'}</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>${uploadDate}</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-weight-hanging"></i>
+                                <span>${sizeText}</span>
+                            </div>
+                        </div>
+                        
+                        ${doc.description ? `
+                        <div class="doc-desc" title="${doc.description}">
+                            ${doc.description}
+                        </div>
+                        ` : ''}
+                        
+                        ${isLink ? `
+                        <div style="font-size: 12px; color: var(--primary); margin-top: 10px;">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>${doc.url ? doc.url.substring(0, 40) + '...' : 'Link tidak valid'}</span>
+                        </div>
+                        ` : ''}
+                    </div>
+                    
+                    <div class="doc-footer">
+                        <div class="access-indicator ${isMyDocument ? 'access-private' : 'access-public'}">
+                            <i class="${isMyDocument ? 'fas fa-user' : 'fas fa-users'}"></i>
+                            <span>${isMyDocument ? 'Milik Saya' : 'Dokumen Lain'}</span>
+                        </div>
+                        
+                        <div class="doc-actions">
+                            <!-- VIEW BUTTON - SEMUA BISA LIHAT -->
+                            ${isLink ? `
+                            <button class="action-btn" title="Buka Link" onclick="openLink('${doc.id}')">
+                                <i class="fas fa-external-link-alt"></i>
+                            </button>
+                            ` : `
+                            <button class="action-btn" title="Lihat" onclick="viewDocument('${doc.id}')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            `}
+                            
+                            <!-- DOWNLOAD BUTTON - HANYA UNTUK FILE, BUKAN LINK -->
+                            ${!isLink ? `
+                            <button class="action-btn ${canDownload ? '' : 'disabled'}" 
+                                    title="${canDownload ? 'Download' : 'Hanya bisa download dokumen sendiri'}" 
+                                    onclick="${canDownload ? `downloadDocument('${doc.id}', '${doc.title || 'document'}')` : 'void(0)'}"
+                                    ${!canDownload ? 'disabled' : ''}>
+                                <i class="fas fa-download"></i>
+                            </button>
+                            ` : ''}
+                            
+                            <!-- EDIT/DELETE BUTTONS -->
+                            ${canEdit ? `
+                            <button class="action-btn" title="Edit" onclick="editDocument('${doc.id}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            ` : ''}
+                            ${canDelete ? `
+                            <button class="action-btn" title="Hapus" onclick="deleteDocument('${doc.id}')" style="color: #ef4444;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+        
+        // FILTER DOKUMEN
+        function filterDocuments(filterType) {
+            currentFilter = filterType;
+            
+            // Update active chip
+            document.querySelectorAll('.chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            let filteredDocs = [...allDocuments];
+            
+            switch(filterType) {
+                case 'my_docs':
+                    filteredDocs = allDocuments.filter(d => d.uploader === currentUser);
+                    break;
+                case 'files':
+                    filteredDocs = allDocuments.filter(d => d.type && d.type !== 'link');
+                    break;
+                case 'links':
+                    filteredDocs = allDocuments.filter(d => d.type === 'link');
+                    break;
+                case 'recent':
+                    filteredDocs = [...allDocuments].sort((a, b) => {
+                        const dateA = a.uploadDate ? (a.uploadDate.toDate ? a.uploadDate.toDate() : new Date(a.uploadDate)) : new Date(0);
+                        const dateB = b.uploadDate ? (b.uploadDate.toDate ? b.uploadDate.toDate() : new Date(b.uploadDate)) : new Date(0);
+                        return dateB - dateA;
+                    });
+                    break;
+                // 'all' tidak perlu filter
+            }
+            
+            renderDocuments(filteredDocs);
+        }
+        
+        // SEARCH DOKUMEN
+        function searchDocuments() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            if (!searchTerm) {
+                filterDocuments(currentFilter);
+                return;
+            }
+            
+            const filteredDocs = allDocuments.filter(doc => {
+                const title = doc.title ? doc.title.toLowerCase() : '';
+                const desc = doc.description ? doc.description.toLowerCase() : '';
+                const uploader = doc.uploader ? doc.uploader.toLowerCase() : '';
+                
+                return title.includes(searchTerm) || 
+                       desc.includes(searchTerm) || 
+                       uploader.includes(searchTerm);
+            });
+            
+            renderDocuments(filteredDocs);
+        }
+        
+        // MODAL FUNCTIONS
+        function openUploadModal() {
+            // Reset form
+            document.getElementById('uploadForm').reset();
+            document.getElementById('linkForm').reset();
+            document.getElementById('selectedFile').style.display = 'none';
+            selectedFile = null;
+            
+            // Set tab ke file upload
+            switchTab('file');
+            
+            // Tampilkan modal
+            document.getElementById('uploadModal').style.display = 'flex';
+        }
+        
+        function closeUploadModal() {
+            document.getElementById('uploadModal').style.display = 'none';
+            resetUploadForm();
+        }
+        
+        function resetUploadForm() {
+            document.getElementById('uploadForm').reset();
+            document.getElementById('linkForm').reset();
+            document.getElementById('selectedFile').style.display = 'none';
+            selectedFile = null;
+        }
+        
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.upload-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update tab content
+            document.querySelectorAll('.upload-tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tabName + 'Tab').classList.add('active');
+        }
+        
+        // FILE HANDLING
+        function setupDragAndDrop() {
+            const dropArea = document.getElementById('dropArea');
+            
+            dropArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropArea.style.borderColor = 'var(--primary)';
+                dropArea.style.background = '#f0f9ff';
+            });
+            
+            dropArea.addEventListener('dragleave', () => {
+                dropArea.style.borderColor = 'var(--border)';
+                dropArea.style.background = '';
+            });
+            
+            dropArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropArea.style.borderColor = 'var(--border)';
+                dropArea.style.background = '';
+                
+                if (e.dataTransfer.files.length > 0) {
+                    handleFileSelect({ target: { files: e.dataTransfer.files } });
+                }
+            });
+        }
+        
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            // Validasi ukuran file (max 10MB)
+            if (file.size > 10 * 1024 * 1024) {
+                alert('Ukuran file terlalu besar! Maksimal 10MB.');
+                return;
+            }
+            
+            selectedFile = file;
+            
+            // Tampilkan info file
+            document.getElementById('fileName').textContent = file.name;
+            
+            const fileSize = file.size > 1024 * 1024 ? 
+                (file.size / (1024 * 1024)).toFixed(2) + ' MB' : 
+                (file.size / 1024).toFixed(2) + ' KB';
+            document.getElementById('fileSize').textContent = fileSize;
+            
+            document.getElementById('selectedFile').style.display = 'block';
+            
+            // Auto-set judul dari nama file
+            const titleInput = document.getElementById('docTitle');
+            if (!titleInput.value) {
+                const fileNameWithoutExt = file.name.replace(/\.[^/.]+$/, "");
+                titleInput.value = fileNameWithoutExt;
+            }
+        }
+        
+        function removeSelectedFile() {
+            selectedFile = null;
+            document.getElementById('selectedFile').style.display = 'none';
+            document.getElementById('fileInput').value = '';
+        }
+        
+        // UPLOAD FILE DOCUMENT
+        function uploadDocument(event) {
+            event.preventDefault();
+            
+            if (!selectedFile) {
+                alert('Silakan pilih file terlebih dahulu!');
+                return;
+            }
+            
+            const title = document.getElementById('docTitle').value.trim();
+            if (!title) {
+                alert('Judul dokumen harus diisi!');
+                return;
+            }
+            
+            const uploadBtn = document.getElementById('submitUploadBtn');
+            const originalText = uploadBtn.innerHTML;
+            uploadBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Mengupload...';
+            uploadBtn.disabled = true;
+            
+            // Generate unique filename
+            const fileExt = selectedFile.name.split('.').pop();
+            const timestamp = Date.now();
+            const fileName = `doc_${timestamp}_${Math.random().toString(36).substr(2, 9)}.${fileExt}`;
+            
+            // Upload ke Firebase Storage
+            const storageRef = firebase.storage().ref(`documents/${fileName}`);
+            const uploadTask = storageRef.put(selectedFile);
+            
+            uploadTask.on('state_changed',
+                (snapshot) => {
+                    const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+                    console.log(`Upload progress: ${progress}%`);
+                },
+                (error) => {
+                    console.error("Upload error:", error);
+                    alert('Gagal mengupload file: ' + error.message);
+                    uploadBtn.innerHTML = originalText;
+                    uploadBtn.disabled = false;
+                },
+                () => {
+                    // Upload selesai, dapatkan URL
+                    uploadTask.snapshot.ref.getDownloadURL().then((downloadURL) => {
+                        // Simpan data ke Firestore
+                        const docData = {
+                            title: title,
+                            description: document.getElementById('docDesc').value.trim(),
+                            type: selectedFile.type,
+                            fileName: fileName,
+                            originalName: selectedFile.name,
+                            size: selectedFile.size,
+                            url: downloadURL,
+                            uploader: currentUser,
+                            uploaderEmail: userEmail,
+                            uploadDate: firebase.firestore.FieldValue.serverTimestamp(),
+                            lastModified: firebase.firestore.FieldValue.serverTimestamp()
+                        };
+                        
+                        db.collection("dokumen").add(docData)
+                            .then(() => {
+                                alert('Dokumen berhasil diupload!');
+                                closeUploadModal();
+                                uploadBtn.innerHTML = originalText;
+                                uploadBtn.disabled = false;
+                            })
+                            .catch((error) => {
+                                console.error("Error saving document data:", error);
+                                alert('Gagal menyimpan data dokumen: ' + error.message);
+                                uploadBtn.innerHTML = originalText;
+                                uploadBtn.disabled = false;
+                            });
+                    });
+                }
+            );
+        }
+        
+        // ADD LINK DOCUMENT
+        function addLinkDocument(event) {
+            event.preventDefault();
+            
+            const title = document.getElementById('linkTitle').value.trim();
+            const url = document.getElementById('linkUrl').value.trim();
+            
+            if (!title) {
+                alert('Judul dokumen harus diisi!');
+                return;
+            }
+            
+            if (!url) {
+                alert('URL/Link harus diisi!');
+                return;
+            }
+            
+            // Validasi URL
+            try {
+                new URL(url);
+            } catch (e) {
+                alert('URL tidak valid! Pastikan URL dimulai dengan http:// atau https://');
+                return;
+            }
+            
+            const submitBtn = document.getElementById('submitLinkBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Menyimpan...';
+            submitBtn.disabled = true;
+            
+            // Simpan data link ke Firestore
+            const linkData = {
+                title: title,
+                description: document.getElementById('linkDesc').value.trim(),
+                type: 'link',
+                url: url,
+                uploader: currentUser,
+                uploaderEmail: userEmail,
+                uploadDate: firebase.firestore.FieldValue.serverTimestamp(),
+                lastModified: firebase.firestore.FieldValue.serverTimestamp()
+            };
+            
+            db.collection("dokumen").add(linkData)
+                .then(() => {
+                    alert('Link dokumen berhasil ditambahkan!');
+                    closeUploadModal();
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                })
+                .catch((error) => {
+                    console.error("Error saving link data:", error);
+                    alert('Gagal menyimpan data link: ' + error.message);
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                });
+        }
+        
+        // DOCUMENT ACTIONS
+        function viewDocument(docId) {
+            const doc = allDocuments.find(d => d.id === docId);
+            if (!doc) return;
+            
+            // SEMUA USER bisa view (preview)
+            if (doc.url) {
+                window.open(doc.url, '_blank');
+            } else {
+                alert('Tidak dapat membuka dokumen');
+            }
+        }
+        
+        function openLink(docId) {
+            const doc = allDocuments.find(d => d.id === docId);
+            if (!doc || !doc.url) {
+                alert('Link tidak valid');
+                return;
+            }
+            
+            // Buka link di tab baru
+            window.open(doc.url, '_blank');
+        }
+        
+        function downloadDocument(docId, fileName) {
+            const doc = allDocuments.find(d => d.id === docId);
+            if (!doc || !doc.url) {
+                alert('Tidak dapat mengunduh dokumen');
+                return;
+            }
+            
+            // Validasi permission: Hanya admin atau pemilik dokumen yang bisa download
+            const canDownload = isAdmin || doc.uploader === currentUser;
+            if (!canDownload) {
+                alert('Anda hanya dapat mengunduh dokumen yang Anda upload sendiri.');
+                return;
+            }
+            
+            // Download file
+            const link = document.createElement('a');
+            link.href = doc.url;
+            link.download = fileName || doc.originalName || 'document';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        function editDocument(docId) {
+            // Implement edit functionality
+            const doc = allDocuments.find(d => d.id === docId);
+            if (!doc) return;
+            
+            // Validasi permission
+            const canEdit = isAdmin || doc.uploader === currentUser;
+            if (!canEdit) {
+                alert('Anda hanya dapat mengedit dokumen yang Anda upload sendiri.');
+                return;
+            }
+            
+            alert('Edit dokumen - Fitur dalam pengembangan');
+        }
+        
+        function deleteDocument(docId) {
+            if (!confirm('Apakah Anda yakin ingin menghapus dokumen ini?')) {
+                return;
+            }
+            
+            const doc = allDocuments.find(d => d.id === docId);
+            if (!doc) return;
+            
+            // Validasi permission
+            const canDelete = isAdmin || doc.uploader === currentUser;
+            if (!canDelete) {
+                alert('Anda hanya dapat menghapus dokumen yang Anda upload sendiri.');
+                return;
+            }
+            
+            // Hapus dari Firestore
+            db.collection("dokumen").doc(docId).delete()
+                .then(() => {
+                    // Hapus dari Storage jika itu file (bukan link)
+                    if (doc.fileName && doc.type !== 'link') {
+                        const storageRef = firebase.storage().ref(`documents/${doc.fileName}`);
+                        storageRef.delete().catch(err => console.warn("Gagal menghapus file dari storage:", err));
+                    }
+                    alert('Dokumen berhasil dihapus!');
+                })
+                .catch(error => {
+                    console.error("Error deleting document:", error);
+                    alert('Gagal menghapus dokumen: ' + error.message);
+                });
+        }
+        
+        // HELPER FUNCTIONS
+        function showErrorMessage() {
+            const container = document.getElementById('documentsContainer');
+            if (container) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 50px; color: #ef4444;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 48px; margin-bottom: 20px;"></i>
+                        <h3>Koneksi Database Terputus</h3>
+                        <p>Silakan periksa koneksi internet Anda</p>
+                    </div>
+                `;
+            }
+        }
+        
+        function logout() {
+            firebase.auth().signOut().then(() => {
+                localStorage.clear();
+                window.location.href = 'login.html';
+            });
+        }
+    </script>
+</body>
+</html>

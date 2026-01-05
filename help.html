@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bantuan - BIG DATA RBT</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f5f7fa; color: #333; display: flex; min-height: 100vh; }
+        .sidebar { width: 250px; background: linear-gradient(to bottom, #2c3e50, #34495e); color: white; padding: 20px 0; position: fixed; height: 100vh; overflow-y: auto; z-index: 100; }
+        .logo { padding: 0 20px 20px; border-bottom: 1px solid #3a506b; margin-bottom: 20px; }
+        .logo h1 { font-size: 22px; font-weight: 700; } .logo h1 span { color: #3498db; }
+        .nav-menu { list-style: none; } .nav-link { display: flex; align-items: center; padding: 12px 20px; color: #ecf0f1; text-decoration: none; transition: 0.3s; }
+        .nav-link:hover, .nav-link.active { background-color: #3a506b; border-left: 4px solid #3498db; padding-left: 16px; }
+        .nav-link i { margin-right: 10px; width: 20px; text-align: center; }
+        .main-content { flex: 1; margin-left: 250px; padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
+        
+        .faq-item { background: white; border-radius: 8px; padding: 20px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); cursor: pointer; transition: 0.3s; }
+        .faq-item:hover { transform: translateX(5px); border-left: 4px solid #3498db; }
+        .faq-question { font-weight: 600; color: #2c3e50; display: flex; justify-content: space-between; }
+        .faq-answer { display: none; margin-top: 10px; color: #7f8c8d; line-height: 1.6; }
+        .faq-item.active .faq-answer { display: block; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo"><h1>BIG DATA <span>RBT</span></h1><p>Portal Khusus Guru</p></div>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="admin-dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li class="nav-item"><a href="admin-guru-management.html" class="nav-link"><i class="fas fa-chalkboard-teacher"></i> Manajemen Guru</a></li>
+            <li class="nav-item"><a href="admin-kelas-management.html" class="nav-link"><i class="fas fa-school"></i> Manajemen Kelas</a></li>
+            <li class="nav-item"><a href="arsip.html" class="nav-link"><i class="fas fa-file-alt"></i> Dokumen & Arsip</a></li>
+            <li class="nav-item"><a href="guru-profile.html" class="nav-link"><i class="fas fa-user-circle"></i> Profil Saya</a></li>
+            <li class="nav-item"><a href="settings.html" class="nav-link"><i class="fas fa-cog"></i> Pengaturan</a></li>
+            <li class="nav-item"><a href="help.html" class="nav-link active"><i class="fas fa-question-circle"></i> Bantuan</a></li>
+            <li class="nav-item"><a href="login.html" class="nav-link"><i class="fas fa-sign-out-alt"></i> Keluar</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <h2><i class="fas fa-question-circle"></i> Pusat Bantuan</h2>
+        </header>
+
+        <div class="faq-container">
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+                <div class="faq-question">Bagaimana cara menambahkan guru baru? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Masuk ke menu Manajemen Guru, lalu klik tombol "Tambah Guru" di pojok kanan atas. Isi data lengkap dan simpan.</div>
+            </div>
+            
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+                <div class="faq-question">Apakah data dokumen aman? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Ya, dokumen dengan kategori "Arsip Pribadi" hanya bisa dilihat oleh Anda (pemilik file) dan Administrator.</div>
+            </div>
+
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+                <div class="faq-question">Bagaimana jika lupa password? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Silakan hubungi Administrator untuk mereset password akun Anda, atau gunakan fitur reset password di halaman Pengaturan jika Anda login sebagai Admin.</div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+
+    <script src="db.js"></script>
+
+    <script>
+        window.addEventListener('load', function() {
+            firebase.auth().onAuthStateChanged(function(user) {
+                if (!user) window.location.href = 'login.html';
+            });
+        });
+    </script>
+</body>
+</html>

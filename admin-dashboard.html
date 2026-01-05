@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - BIG DATA RBT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #7c3aed;
+            --primary-light: #a78bfa;
+            --secondary: #1e293b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --dark: #334155;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --border: #cbd5e1;
+            --radius: 16px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 40px -10px rgba(124, 58, 237, 0.15);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); color: var(--dark); min-height: 100vh; }
+        
+        /* HEADER */
+        .dashboard-header {
+            background: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .logo-mini {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+        }
+        
+        .logo-text h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .logo-text p {
+            font-size: 11px;
+            color: var(--gray);
+            margin-top: 2px;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+            border: 3px solid white;
+            box-shadow: var(--shadow);
+        }
+        
+        /* NAVIGASI HORIZONTAL */
+        .nav-horizontal {
+            background: var(--secondary);
+            padding: 0 30px;
+            display: flex;
+            gap: 5px;
+            overflow-x: auto;
+            box-shadow: var(--shadow);
+        }
+        
+        .nav-horizontal a {
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 15px 20px;
+            font-size: 14px;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-horizontal a:hover,
+        .nav-horizontal a.active {
+            color: white;
+            border-bottom-color: var(--primary-light);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        /* KONTEN UTAMA */
+        .main-content {
+            padding: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* WELCOME BANNER */
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+            color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .welcome-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .welcome-banner h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .welcome-banner p {
+            opacity: 0.9;
+            font-size: 15px;
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+        }
+        
+        /* STATS CARDS - DESAIN BARU */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card-new {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid var(--gray-light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card-new::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--primary-light));
+        }
+        
+        .stat-card-new:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .stat-icon-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+        
+        .stat-trend {
+            font-size: 13px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .trend-up { background: #dcfce7; color: #166534; }
+        .trend-down { background: #fee2e2; color: #991b1b; }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        /* QUICK ACTIONS */
+        .quick-actions {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-light);
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .action-btn {
+            background: var(--light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            text-decoration: none;
+            color: var(--dark);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .action-btn:hover {
+            background: white;
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.1);
+        }
+        
+        .action-btn i {
+            font-size: 28px;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+        
+        .action-btn span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        /* RECENT ACTIVITY & KASUS TERBARU */
+        .recent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .recent-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-light);
+        }
+        
+        .activity-list, .kasus-list {
+            list-style: none;
+        }
+        
+        .activity-item, .kasus-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--gray-light);
+            gap: 15px;
+        }
+        
+        .activity-item:last-child, .kasus-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon, .kasus-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: white;
+        }
+        
+        .activity-content, .kasus-content {
+            flex: 1;
+        }
+        
+        .activity-text, .kasus-text {
+            font-size: 14px;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .activity-time, .kasus-time {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .badge-warning { background: #fef3c7; color: #92400e; }
+        .badge-info { background: #dbeafe; color: #1e40af; }
+        .badge-danger { background: #fee2e2; color: #991b1b; }
+        .badge-success { background: #dcfce7; color: #166534; }
+        
+        /* LOADING */
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #e2e8f0;
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .main-content {
+                padding: 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .recent-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .nav-horizontal {
+                padding: 0 15px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .actions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-banner {
+                padding: 20px;
+            }
+            
+            .welcome-banner h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="dashboard-header">
+        <div class="logo-mini">
+            <div class="logo-icon">
+                <i class="fas fa-database"></i>
+            </div>
+            <div class="logo-text">
+                <h2>Dashboard Admin</h2>
+                <p>SDN Rawabuntu 03 Tangerang Selatan</p>
+            </div>
+        </div>
+        
+        <div class="user-profile">
+            <div>
+                <div style="font-size: 14px; font-weight: 600; color: var(--secondary);" id="userName">Administrator</div>
+                <div style="font-size: 12px; color: var(--gray);" id="userRole">Admin Sistem</div>
+            </div>
+            <div class="user-avatar" id="userAvatar">A</div>
+        </div>
+    </header>
+    
+    <!-- NAVIGASI HORIZONTAL -->
+    <nav class="nav-horizontal">
+        <a href="admin-dashboard.html" class="active"><i class="fas fa-home"></i> Dashboard</a>
+        <a href="admin-guru-management.html"><i class="fas fa-chalkboard-teacher"></i> Guru</a>
+        <a href="admin-kelas-management.html"><i class="fas fa-school"></i> Kelas</a>
+        <a href="kasus.html"><i class="fas fa-exclamation-triangle"></i> Kasus</a>
+        <a href="arsip.html"><i class="fas fa-file-alt"></i> Dokumen</a>
+        <a href="statistics.html"><i class="fas fa-chart-bar"></i> Statistik</a>
+        <a href="settings.html"><i class="fas fa-cog"></i> Pengaturan</a>
+    </nav>
+    
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+        <!-- WELCOME BANNER -->
+        <div class="welcome-banner">
+            <h1>Selamat Datang, <span id="welcomeName">Administrator</span>! 👋</h1>
+            <p>Kelola sistem sekolah dengan mudah. Pantau aktivitas terbaru, statistik, dan lakukan aksi cepat dari dashboard ini.</p>
+        </div>
+        
+        <!-- STATISTIK REALTIME -->
+        <div class="stats-grid">
+            <div class="stat-card-new">
+                <div class="stat-header">
+                    <div class="stat-icon-circle" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="stat-trend" id="guruTrend">+0%</div>
+                </div>
+                <div class="stat-value" id="totalGuru">
+                    <div class="loading-spinner" style="width: 30px; height: 30px; border-width: 2px; margin: 0 auto;"></div>
+                </div>
+                <div class="stat-label">Total Guru Aktif</div>
+            </div>
+            
+            <div class="stat-card-new">
+                <div class="stat-header">
+                    <div class="stat-icon-circle" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <div class="stat-trend" id="kelasTrend">+0</div>
+                </div>
+                <div class="stat-value" id="totalKelas">
+                    <div class="loading-spinner" style="width: 30px; height: 30px; border-width: 2px; margin: 0 auto;"></div>
+                </div>
+                <div class="stat-label">Total Kelas</div>
+            </div>
+            
+            <div class="stat-card-new">
+                <div class="stat-header">
+                    <div class="stat-icon-circle" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-trend" id="kasusTrend">-0</div>
+                </div>
+                <div class="stat-value" id="totalKasus">
+                    <div class="loading-spinner" style="width: 30px; height: 30px; border-width: 2px; margin: 0 auto;"></div>
+                </div>
+                <div class="stat-label">Kasus Aktif</div>
+            </div>
+            
+            <div class="stat-card-new">
+                <div class="stat-header">
+                    <div class="stat-icon-circle" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="stat-trend" id="dokumenTrend">+0</div>
+                </div>
+                <div class="stat-value" id="totalDokumen">
+                    <div class="loading-spinner" style="width: 30px; height: 30px; border-width: 2px; margin: 0 auto;"></div>
+                </div>
+                <div class="stat-label">Total Dokumen</div>
+            </div>
+        </div>
+        
+        <!-- QUICK ACTIONS -->
+        <div class="quick-actions">
+            <div class="section-title">
+                <i class="fas fa-bolt"></i> Aksi Cepat
+            </div>
+            <div class="actions-grid">
+                <a href="admin-guru-management.html?action=add" class="action-btn">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Tambah Guru Baru</span>
+                </a>
+                <a href="admin-kelas-management.html?action=add" class="action-btn">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Buat Kelas Baru</span>
+                </a>
+                <a href="kasus.html?action=add" class="action-btn">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>Laporkan Kasus</span>
+                </a>
+                <a href="arsip.html?action=upload" class="action-btn">
+                    <i class="fas fa-upload"></i>
+                    <span>Upload Dokumen</span>
+                </a>
+                <a href="statistics.html" class="action-btn">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Lihat Statistik</span>
+                </a>
+                <a href="settings.html" class="action-btn">
+                    <i class="fas fa-cogs"></i>
+                    <span>Pengaturan Sistem</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- REALTIME ACTIVITY & KASUS TERBARU -->
+        <div class="recent-grid">
+            <!-- ACTIVITY REALTIME -->
+            <div class="recent-card">
+                <div class="section-title">
+                    <i class="fas fa-history"></i> Aktivitas Terbaru
+                </div>
+                <div id="activityLoading" class="loading-spinner"></div>
+                <ul class="activity-list" id="activityList" style="display: none;">
+                    <!-- Aktivitas akan diisi oleh JavaScript -->
+                </ul>
+                <div id="noActivity" style="text-align: center; padding: 30px; color: var(--gray); display: none;">
+                    <i class="fas fa-inbox" style="font-size: 40px; margin-bottom: 10px;"></i>
+                    <p>Belum ada aktivitas</p>
+                </div>
+            </div>
+            
+            <!-- KASUS TERBARU REALTIME -->
+            <div class="recent-card">
+                <div class="section-title">
+                    <i class="fas fa-exclamation-circle"></i> Kasus Terbaru
+                </div>
+                <div id="kasusLoading" class="loading-spinner"></div>
+                <ul class="kasus-list" id="kasusList" style="display: none;">
+                    <!-- Kasus akan diisi oleh JavaScript -->
+                </ul>
+                <div id="noKasus" style="text-align: center; padding: 30px; color: var(--gray); display: none;">
+                    <i class="fas fa-check-circle" style="font-size: 40px; margin-bottom: 10px;"></i>
+                    <p>Tidak ada kasus terbaru</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FIREBASE SCRIPTS -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+    <script src="db.js"></script>
+
+    <script>
+        // VARIABEL GLOBAL
+        let allGuru = [];
+        let allKelas = [];
+        let allKasus = [];
+        let allDokumen = [];
+        let allActivity = [];
+        
+        // INISIALISASI
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set user info
+            const currentUser = localStorage.getItem('currentUser') || 'Admin';
+            const userRole = localStorage.getItem('userRole') || 'admin';
+            
+            document.getElementById('userName').textContent = currentUser;
+            document.getElementById('welcomeName').textContent = currentUser;
+            document.getElementById('userAvatar').textContent = currentUser.charAt(0).toUpperCase();
+            document.getElementById('userRole').textContent = userRole === 'admin' ? 'Administrator' : 'Guru';
+            
+            // Setup navigation
+            setupNavigation();
+            
+            // Load data realtime jika Firebase tersedia
+            if (typeof db !== 'undefined') {
+                initRealtimeData();
+            } else {
+                console.error("Firebase belum terhubung");
+                showErrorStats();
+            }
+        });
+        
+        function setupNavigation() {
+            const currentPage = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('.nav-horizontal a');
+            navLinks.forEach(link => {
+                if(link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+        
+        function initRealtimeData() {
+            console.log("Menginisialisasi data realtime...");
+            
+            // 1. LOAD DATA GURU (realtime)
+            db.collection("guru").onSnapshot((snapshot) => {
+                allGuru = [];
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    data.id = doc.id;
+                    allGuru.push(data);
+                });
+                
+                // Update statistik
+                updateGuruStats();
+                
+                // Update activity (jika ada perubahan)
+                if (snapshot.docChanges().length > 0) {
+                    snapshot.docChanges().forEach(change => {
+                        if (change.type === 'added' || change.type === 'modified') {
+                            const guru = change.doc.data();
+                            const timestamp = new Date();
+                            
+                            if (change.type === 'added') {
+                                addActivity({
+                                    type: 'guru_added',
+                                    message: `Guru baru "${guru.nama || 'Tanpa nama'}" ditambahkan`,
+                                    timestamp: timestamp
+                                });
+                            }
+                        }
+                    });
+                }
+            }, (error) => {
+                console.error("Error loading guru:", error);
+            });
+            
+            // 2. LOAD DATA KELAS (realtime)
+            db.collection("kelas").onSnapshot((snapshot) => {
+                allKelas = [];
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    data.id = doc.id;
+                    allKelas.push(data);
+                });
+                
+                // Update statistik
+                updateKelasStats();
+                
+                // Update activity
+                if (snapshot.docChanges().length > 0) {
+                    snapshot.docChanges().forEach(change => {
+                        if (change.type === 'added') {
+                            const kelas = change.doc.data();
+                            addActivity({
+                                type: 'kelas_added',
+                                message: `Kelas baru "${kelas.namaKelas || 'Kelas'}" dibuat`,
+                                timestamp: new Date()
+                            });
+                        }
+                    });
+                }
+            });
+            
+            // 3. LOAD DATA KASUS (realtime)
+            db.collection("kasus").onSnapshot((snapshot) => {
+                allKasus = [];
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    data.id = doc.id;
+                    allKasus.push(data);
+                });
+                
+                // Update statistik
+                updateKasusStats();
+                
+                // Update kasus terbaru
+                updateRecentKasus();
+                
+                // Update activity
+                if (snapshot.docChanges().length > 0) {
+                    snapshot.docChanges().forEach(change => {
+                        if (change.type === 'added') {
+                            const kasus = change.doc.data();
+                            addActivity({
+                                type: 'kasus_added',
+                                message: `Kasus baru untuk siswa "${kasus.namaSiswa || 'Siswa'}" dilaporkan`,
+                                timestamp: new Date()
+                            });
+                        } else if (change.type === 'modified') {
+                            const kasus = change.doc.data();
+                            if (kasus.status === 'selesai') {
+                                addActivity({
+                                    type: 'kasus_solved',
+                                    message: `Kasus siswa "${kasus.namaSiswa || 'Siswa'}" telah diselesaikan`,
+                                    timestamp: new Date()
+                                });
+                            }
+                        }
+                    });
+                }
+            });
+            
+            // 4. LOAD DATA DOKUMEN (realtime)
+            db.collection("dokumen").onSnapshot((snapshot) => {
+                allDokumen = [];
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    data.id = doc.id;
+                    allDokumen.push(data);
+                });
+                
+                // Update statistik
+                updateDokumenStats();
+                
+                // Update activity
+                if (snapshot.docChanges().length > 0) {
+                    snapshot.docChanges().forEach(change => {
+                        if (change.type === 'added') {
+                            const doc = change.doc.data();
+                            addActivity({
+                                type: 'dokumen_uploaded',
+                                message: `Dokumen "${doc.judul || 'Dokumen'}" diupload`,
+                                timestamp: new Date()
+                            });
+                        }
+                    });
+                }
+            });
+            
+            // 5. LOAD ACTIVITY LOG (jika ada collection terpisah)
+            loadActivityLog();
+        }
+        
+        // FUNGSI UPDATE STATISTIK
+        function updateGuruStats() {
+            const total = allGuru.length;
+            const element = document.getElementById('totalGuru');
+            if (element) {
+                element.innerHTML = total;
+                element.style.fontSize = '36px';
+            }
+            
+            // Simulasi trend (bisa diganti dengan perhitungan real)
+            const trend = document.getElementById('guruTrend');
+            if (trend) {
+                const change = Math.floor(Math.random() * 5) + 1;
+                trend.textContent = `+${change}%`;
+                trend.className = 'stat-trend trend-up';
+            }
+        }
+        
+        function updateKelasStats() {
+            const total = allKelas.length;
+            const element = document.getElementById('totalKelas');
+            if (element) {
+                element.innerHTML = total;
+                element.style.fontSize = '36px';
+            }
+            
+            const trend = document.getElementById('kelasTrend');
+            if (trend) {
+                const change = Math.floor(Math.random() * 3);
+                trend.textContent = change > 0 ? `+${change}` : '0';
+                trend.className = change > 0 ? 'stat-trend trend-up' : 'stat-trend';
+            }
+        }
+        
+        function updateKasusStats() {
+            const total = allKasus.length;
+            const pending = allKasus.filter(k => k.status === 'pending').length;
+            const element = document.getElementById('totalKasus');
+            if (element) {
+                element.innerHTML = pending;
+                element.style.fontSize = '36px';
+            }
+            
+            const trend = document.getElementById('kasusTrend');
+            if (trend) {
+                const solvedToday = Math.floor(Math.random() * 3);
+                trend.textContent = solvedToday > 0 ? `-${solvedToday}` : '0';
+                trend.className = solvedToday > 0 ? 'stat-trend trend-up' : 'stat-trend';
+            }
+        }
+        
+        function updateDokumenStats() {
+            const total = allDokumen.length;
+            const element = document.getElementById('totalDokumen');
+            if (element) {
+                element.innerHTML = total;
+                element.style.fontSize = '36px';
+            }
+            
+            const trend = document.getElementById('dokumenTrend');
+            if (trend) {
+                const addedToday = Math.floor(Math.random() * 5);
+                trend.textContent = addedToday > 0 ? `+${addedToday}` : '0';
+                trend.className = addedToday > 0 ? 'stat-trend trend-up' : 'stat-trend';
+            }
+        }
+        
+        // FUNGSI ACTIVITY LOG
+        function loadActivityLog() {
+            // Coba load dari collection activity jika ada
+            db.collection("activity").orderBy("timestamp", "desc").limit(5)
+                .get()
+                .then((snapshot) => {
+                    if (!snapshot.empty) {
+                        snapshot.forEach(doc => {
+                            const activity = doc.data();
+                            activity.id = doc.id;
+                            allActivity.push(activity);
+                        });
+                        updateActivityList();
+                    } else {
+                        // Jika tidak ada collection activity, buat dari data lain
+                        generateSampleActivity();
+                    }
+                    
+                    // Sembunyikan loading
+                    const loading = document.getElementById('activityLoading');
+                    if (loading) loading.style.display = 'none';
+                })
+                .catch(() => {
+                    generateSampleActivity();
+                    const loading = document.getElementById('activityLoading');
+                    if (loading) loading.style.display = 'none';
+                });
+        }
+        
+        function addActivity(activity) {
+            // Tambah ke array activity
+            allActivity.unshift(activity);
+            
+            // Simpan ke localStorage sebagai backup
+            const savedActivity = JSON.parse(localStorage.getItem('dashboardActivity') || '[]');
+            savedActivity.unshift({
+                ...activity,
+                timestamp: activity.timestamp.toISOString()
+            });
+            
+            // Simpan maksimal 20 aktivitas
+            if (savedActivity.length > 20) {
+                savedActivity.pop();
+            }
+            
+            localStorage.setItem('dashboardActivity', JSON.stringify(savedActivity));
+            
+            // Update UI
+            updateActivityList();
+            
+            // Simpan ke Firestore jika mau (opsional)
+            /*
+            db.collection("activity").add({
+                ...activity,
+                timestamp: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            */
+        }
+        
+        function generateSampleActivity() {
+            const sampleActivities = [
+                {
+                    type: 'system',
+                    message: 'Sistem Big Data RBT telah diaktifkan',
+                    timestamp: new Date(Date.now() - 86400000) // 1 hari lalu
+                },
+                {
+                    type: 'guru_added',
+                    message: 'Data guru awal telah diimpor',
+                    timestamp: new Date(Date.now() - 43200000) // 12 jam lalu
+                },
+                {
+                    type: 'kelas_added',
+                    message: 'Kelas 1A sampai 6B telah dibuat',
+                    timestamp: new Date(Date.now() - 21600000) // 6 jam lalu
+                }
+            ];
+            
+            allActivity = [...sampleActivities];
+            updateActivityList();
+        }
+        
+        function updateActivityList() {
+            const activityList = document.getElementById('activityList');
+            const noActivity = document.getElementById('noActivity');
+            const loading = document.getElementById('activityLoading');
+            
+            if (loading) loading.style.display = 'none';
+            
+            if (allActivity.length === 0) {
+                if (activityList) activityList.style.display = 'none';
+                if (noActivity) noActivity.style.display = 'block';
+                return;
+            }
+            
+            if (noActivity) noActivity.style.display = 'none';
+            if (activityList) {
+                activityList.style.display = 'block';
+                
+                // Sort by timestamp (terbaru dulu)
+                const sortedActivity = [...allActivity].sort((a, b) => 
+                    new Date(b.timestamp) - new Date(a.timestamp)
+                ).slice(0, 5); // Ambil 5 terbaru
+                
+                activityList.innerHTML = '';
+                
+                sortedActivity.forEach(activity => {
+                    let iconClass = 'fas fa-info-circle';
+                    let iconColor = 'linear-gradient(135deg, #3b82f6, #2563eb)';
+                    
+                    switch(activity.type) {
+                        case 'guru_added':
+                            iconClass = 'fas fa-user-plus';
+                            iconColor = 'linear-gradient(135deg, #8b5cf6, #7c3aed)';
+                            break;
+                        case 'kelas_added':
+                            iconClass = 'fas fa-school';
+                            iconColor = 'linear-gradient(135deg, #10b981, #059669)';
+                            break;
+                        case 'kasus_added':
+                            iconClass = 'fas fa-exclamation-triangle';
+                            iconColor = 'linear-gradient(135deg, #f59e0b, #d97706)';
+                            break;
+                        case 'kasus_solved':
+                            iconClass = 'fas fa-check-circle';
+                            iconColor = 'linear-gradient(135deg, #10b981, #059669)';
+                            break;
+                        case 'dokumen_uploaded':
+                            iconClass = 'fas fa-file-upload';
+                            iconColor = 'linear-gradient(135deg, #3b82f6, #2563eb)';
+                            break;
+                    }
+                    
+                    const timeAgo = getTimeAgo(activity.timestamp);
+                    
+                    activityList.innerHTML += `
+                        <li class="activity-item">
+                            <div class="activity-icon" style="background: ${iconColor};">
+                                <i class="${iconClass}"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-text">${activity.message}</div>
+                                <div class="activity-time">${timeAgo}</div>
+                            </div>
+                        </li>
+                    `;
+                });
+            }
+        }
+        
+        // FUNGSI KASUS TERBARU
+        function updateRecentKasus() {
+            const kasusList = document.getElementById('kasusList');
+            const noKasus = document.getElementById('noKasus');
+            const loading = document.getElementById('kasusLoading');
+            
+            if (loading) loading.style.display = 'none';
+            
+            if (allKasus.length === 0) {
+                if (kasusList) kasusList.style.display = 'none';
+                if (noKasus) noKasus.style.display = 'block';
+                return;
+            }
+            
+            if (noKasus) noKasus.style.display = 'none';
+            if (kasusList) {
+                kasusList.style.display = 'block';
+                
+                // Ambil 4 kasus terbaru yang masih pending/diproses
+                const recentKasus = [...allKasus]
+                    .filter(k => k.status !== 'selesai')
+                    .sort((a, b) => {
+                        const dateA = a.createdAt ? (a.createdAt.toDate ? a.createdAt.toDate() : new Date(a.createdAt)) : new Date(0);
+                        const dateB = b.createdAt ? (b.createdAt.toDate ? b.createdAt.toDate() : new Date(b.createdAt)) : new Date(0);
+                        return dateB - dateA;
+                    })
+                    .slice(0, 4);
+                
+                kasusList.innerHTML = '';
+                
+                if (recentKasus.length === 0) {
+                    kasusList.innerHTML = `
+                        <li class="kasus-item" style="justify-content: center; text-align: center; color: var(--gray);">
+                            <i class="fas fa-check-circle" style="font-size: 24px; margin-right: 10px;"></i>
+                            Semua kasus telah diselesaikan
+                        </li>
+                    `;
+                    return;
+                }
+                
+                recentKasus.forEach(kasus => {
+                    let badgeClass = 'badge-warning';
+                    let statusText = 'Pending';
+                    
+                    if (kasus.status === 'diproses') {
+                        badgeClass = 'badge-info';
+                        statusText = 'Diproses';
+                    } else if (kasus.status === 'selesai') {
+                        badgeClass = 'badge-success';
+                        statusText = 'Selesai';
+                    }
+                    
+                    const timeAgo = kasus.createdAt ? 
+                        getTimeAgo(kasus.createdAt.toDate ? kasus.createdAt.toDate() : new Date(kasus.createdAt)) : 
+                        'Baru saja';
+                    
+                    kasusList.innerHTML += `
+                        <li class="kasus-item">
+                            <div class="kasus-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="kasus-content">
+                                <div class="kasus-text">
+                                    <strong>${kasus.namaSiswa || 'Siswa'}</strong> - ${kasus.kelas || 'Kelas'}
+                                    <span class="badge ${badgeClass}" style="margin-left: 8px;">${statusText}</span>
+                                </div>
+                                <div class="kasus-time">${timeAgo}</div>
+                            </div>
+                        </li>
+                    `;
+                });
+            }
+        }
+        
+        // HELPER FUNCTIONS
+        function getTimeAgo(date) {
+            const now = new Date();
+            const diffMs = now - new Date(date);
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHours = Math.floor(diffMs / 3600000);
+            const diffDays = Math.floor(diffMs / 86400000);
+            
+            if (diffMins < 1) return 'Baru saja';
+            if (diffMins < 60) return `${diffMins} menit yang lalu`;
+            if (diffHours < 24) return `${diffHours} jam yang lalu`;
+            if (diffDays === 1) return 'Kemarin';
+            if (diffDays < 7) return `${diffDays} hari yang lalu`;
+            return new Date(date).toLocaleDateString('id-ID');
+        }
+        
+        function showErrorStats() {
+            // Tampilkan error jika Firebase tidak terhubung
+            ['totalGuru', 'totalKelas', 'totalKasus', 'totalDokumen'].forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.innerHTML = '<span style="color: #ef4444; font-size: 16px;">Error</span>';
+                }
+            });
+        }
+        
+        // LOGOUT FUNCTION
+        function logout() {
+            firebase.auth().signOut().then(() => {
+                localStorage.clear();
+                window.location.href = 'login.html';
+            });
+        }
+    </script>
+</body>
+</html>

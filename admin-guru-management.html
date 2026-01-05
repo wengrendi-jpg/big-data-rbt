@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Guru - BIG DATA RBT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0f172a;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --dark: #334155;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --border: #cbd5e1;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: #f1f5f9; color: var(--dark); display: flex; min-height: 100vh; }
+        
+        /* SIDEBAR KONSISTEN */
+        .sidebar { width: 260px; background: var(--secondary); color: white; padding: 20px 0; position: fixed; height: 100vh; overflow-y: auto; z-index: 100; }
+        .logo { padding: 0 25px 25px; border-bottom: 1px solid #1e293b; margin-bottom: 20px; }
+        .logo h1 { font-size: 20px; font-weight: 700; } 
+        .logo h1 span { color: #38bdf8; }
+        .logo p { font-size: 11px; color: #94a3b8; margin-top: 5px; }
+        
+        .nav-menu { list-style: none; padding: 0 10px; } 
+        .nav-link { display: flex; align-items: center; padding: 12px 20px; color: #94a3b8; text-decoration: none; border-radius: 8px; transition: 0.3s; margin-bottom: 5px; font-size: 14px; cursor: pointer; }
+        .nav-link:hover, .nav-link.active { background-color: #1e293b; color: #38bdf8; transform: translateX(5px); }
+        .nav-link i { margin-right: 12px; width: 20px; text-align: center; }
+        
+        .main-content { 
+    margin-left: 260px; 
+    padding: 30px; 
+    width: calc(100% - 260px); /* Tambahan agar full width */
+    min-height: 100vh;
+}
+        
+        /* HEADER */
+        .page-header { background: linear-gradient(135deg, var(--secondary) 0%, var(--dark) 100%); border-radius: 16px; padding: 25px 30px; color: white; margin-bottom: 30px; box-shadow: var(--shadow); }
+        .page-header h1 { font-size: 24px; font-weight: 700; margin-bottom: 5px; }
+        .page-header p { opacity: 0.8; font-size: 14px; }
+        
+        /* TOOLBAR */
+        .toolbar { background: white; padding: 20px; border-radius: var(--radius); margin-bottom: 25px; border: 1px solid var(--gray-light); box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .search-box { flex: 1; max-width: 400px; position: relative; }
+        .search-box input { width: 100%; padding: 10px 15px 10px 40px; border: 1px solid var(--border); border-radius: 8px; outline: none; }
+        .search-box i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--gray); }
+        
+        /* BUTTONS */
+        .btn { padding: 10px 20px; border-radius: 8px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; border: none; transition: 0.3s; font-size: 13px; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-warning { background: var(--warning); color: white; }
+        .btn-warning:hover { background: #d97706; }
+        .btn-outline { background: white; color: var(--dark); border: 1px solid var(--border); }
+        .btn-outline:hover { background: var(--light); border-color: var(--primary); }
+        
+        /* TABLE */
+       .table-container { 
+    background: white; 
+    border-radius: var(--radius); 
+    overflow-x: auto; 
+    box-shadow: var(--shadow); 
+    border: 1px solid var(--gray-light);
+    width: 100%; /* Tambahan agar tabel lebar */
+}
+        table { width: 100%; border-collapse: collapse; }
+        th { background: var(--light); text-align: left; padding: 15px; font-weight: 600; color: var(--gray); font-size: 12px; text-transform: uppercase; border-bottom: 1px solid var(--gray-light); }
+        td { padding: 15px; border-bottom: 1px solid var(--gray-light); font-size: 13px; vertical-align: middle; }
+        tr:hover { background: #f8fafc; }
+        
+        /* AVATAR */
+        .guru-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #e2e8f0; display: flex; align-items: center; justify-content: center; color: var(--gray); }
+        
+        /* BADGES */
+        .badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; display: inline-block; }
+        .badge-wali { background: #dcfce7; color: #166534; }
+        .badge-bidang { background: #dbeafe; color: #1e40af; }
+        .badge-kelas { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 2px 8px; border-radius: 4px; font-size: 10px; }
+        
+        .kelas-container { display: flex; flex-wrap: wrap; gap: 4px; max-width: 300px; }
+        
+        /* ACTION BUTTONS */
+        .action-buttons { display: flex; gap: 5px; }
+        .action-btn { width: 32px; height: 32px; border-radius: 6px; border: none; background: #f8fafc; color: var(--gray); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .action-btn:hover { background: #e2e8f0; }
+        .action-btn.edit:hover { color: var(--primary); background: #dbeafe; }
+        .action-btn.delete:hover { color: var(--danger); background: #fee2e2; }
+        
+        /* MODAL */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(4px); }
+        .modal-content { background: white; padding: 30px; border-radius: 16px; width: 700px; max-width: 90%; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); }
+        .form-group { margin-bottom: 15px; }
+        .form-label { display: block; font-size: 12px; font-weight: 600; color: var(--dark); margin-bottom: 5px; }
+        .form-control { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; outline: none; }
+        
+        /* KELAS GRID */
+        .kelas-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 5px; background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid var(--gray-light); max-height: 250px; overflow-y: auto; }
+        .checkbox-item { display: flex; align-items: center; gap: 5px; font-size: 12px; background: white; padding: 6px; border-radius: 4px; border: 1px solid var(--gray-light); cursor: pointer; }
+        .checkbox-item:hover { border-color: var(--primary); background: #eff6ff; }
+        
+        /* AVATAR UPLOAD */
+        .avatar-upload { text-align: center; }
+        #imgPreview { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gray-light); }
+        .upload-btn { background: var(--primary); color: white; border: none; padding: 8px 15px; border-radius: 6px; font-size: 11px; cursor: pointer; margin-top: 10px; }
+        
+        /* COPYRIGHT */
+        .copyright { text-align: center; padding: 20px; color: var(--gray); font-size: 12px; border-top: 1px solid var(--gray-light); margin-top: 30px; background: white; border-radius: var(--radius); }
+        .copyright strong { color: var(--primary); }
+        
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .sidebar { width: 70px; }
+            .sidebar span, .sidebar p, .logo p { display: none; }
+            .main-content { margin-left: 70px; padding: 20px; }
+            .kelas-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .toolbar { flex-direction: column; align-items: stretch; }
+            .search-box { max-width: 100%; }
+            .table-container { overflow-x: auto; }
+            table { min-width: 800px; }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>BIG DATA <span>RBT</span></h1>
+            <p>Portal Khusus Guru</p>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="admin-dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a></li>
+            <li><a href="admin-guru-management.html" class="nav-link active"><i class="fas fa-chalkboard-teacher"></i> <span>Guru</span></a></li>
+            <li><a href="admin-kelas-management.html" class="nav-link"><i class="fas fa-school"></i> <span>Kelas</span></a></li>
+           <li><a href="kasus.html" class="nav-link">
+    <i class="fas fa-exclamation-triangle"></i> 
+    <span>Kasus Siswa</span>
+</a></li>
+            <li><a href="arsip.html" class="nav-link"><i class="fas fa-file-alt"></i> <span>Dokumen</span></a></li>
+            <li><a href="guru-profile.html" class="nav-link"><i class="fas fa-user-circle"></i> <span>Profil Saya</span></a></li>
+            <li><a href="settings.html" class="nav-link"><i class="fas fa-cog"></i> <span>Pengaturan</span></a></li>
+            <li><a href="help.html" class="nav-link"><i class="fas fa-question-circle"></i> <span>Bantuan</span></a></li>
+            <li><a href="#" onclick="logout(); return false;" class="nav-link"><i class="fas fa-sign-out-alt"></i> <span>Keluar</span></a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1><i class="fas fa-chalkboard-teacher"></i> Manajemen Data Guru</h1>
+            <p>Kelola informasi dan data guru di sekolah</p>
+        </div>
+        
+        <div class="toolbar">
+            <div>
+                <button onclick="resetAndFillKelas()" class="btn btn-warning admin-only">
+                    <i class="fas fa-sync-alt"></i> Reset & Isi Kelas
+                </button>
+            </div>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Cari nama guru atau NIP...">
+            </div>
+            <button class="btn btn-primary admin-only" onclick="openModal()">
+                <i class="fas fa-plus"></i> Tambah Guru
+            </button>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th width="60">Foto</th>
+                        <th>Identitas Guru</th>
+                        <th>Jabatan</th>
+                        <th>Kelas Ajar</th>
+                        <th class="admin-only" width="100">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="guruTable">
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 40px;">
+                            <div style="color: var(--gray);">
+                                <i class="fas fa-circle-notch fa-spin"></i> Memuat data guru...
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2026 <strong>Rendi Rahadian, S.Pd.</strong> | SDN Rawabuntu 03 Tangerang Selatan</p>
+            <p>Sistem Big Data Sekolah - Modul Manajemen Guru</p>
+        </div>
+    </main>
+
+    <!-- MODAL TAMBAH/EDIT GURU -->
+    <div class="modal" id="guruModal">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 id="modalTitle">Tambah Data Guru</h3>
+                <button onclick="closeModal()" style="background: none; border: none; font-size: 20px; color: var(--gray); cursor: pointer;">&times;</button>
+            </div>
+            
+            <form onsubmit="simpanGuru(event)">
+                <input type="hidden" id="editId">
+                
+                <div style="display: flex; gap: 20px; margin-bottom: 20px;">
+                    <div class="avatar-upload">
+                        <img id="imgPreview" src="" alt="Preview Foto" style="display: none;">
+                        <div id="avatarPlaceholder" class="guru-avatar" style="width: 80px; height: 80px;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <button type="button" class="upload-btn" onclick="document.getElementById('fotoInput').click()">
+                            <i class="fas fa-camera"></i> Upload Foto
+                        </button>
+                        <input type="file" id="fotoInput" style="display: none;" accept="image/*" onchange="previewFoto(event)">
+                    </div>
+                    
+                    <div style="flex: 1;">
+                        <div class="form-group">
+                            <label class="form-label">Nama Lengkap *</label>
+                            <input type="text" id="nama" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">NIP / ID Guru *</label>
+                            <input type="text" id="nip" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Jabatan *</label>
+                    <select id="role" class="form-control" onchange="cekRole()" required>
+                        <option value="">Pilih Jabatan</option>
+                        <option value="Guru Bidang">Guru Mata Pelajaran</option>
+                        <option value="Wali Kelas">Wali Kelas</option>
+                        <option value="Guru Kelas">Guru Kelas</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Mata Pelajaran</label>
+                    <input type="text" id="mapel" class="form-control" placeholder="Contoh: Matematika, IPA, dll.">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" style="color: var(--primary); font-weight: 600;">
+                        <i class="fas fa-school"></i> Pilih Kelas Mengajar (Centang Banyak):
+                    </label>
+                    <div class="kelas-grid" id="kelasContainer">
+                        <div style="grid-column: 1 / -1; text-align: center; color: var(--gray); padding: 10px;">
+                            <i class="fas fa-circle-notch fa-spin"></i> Memuat data kelas...
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="button" onclick="closeModal()" class="btn btn-outline" style="flex: 1;">Batal</button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">
+                        <i class="fas fa-save"></i> Simpan Data
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+    <script src="db.js"></script>
+
+    <script>
+        // =================== INISIALISASI ===================
+        const userRole = localStorage.getItem('userRole') || 'guru';
+        let allGuruList = []; 
+        let currentFotoBase64 = "";
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Sembunyikan fitur admin jika bukan admin
+            if(userRole !== 'admin') {
+                document.querySelectorAll('.admin-only').forEach(el => {
+                    el.style.display = 'none';
+                });
+            }
+            
+            // Load data jika Firebase tersedia
+            if(typeof db !== 'undefined') {
+                loadGuruRealtime();
+                loadKelasForModal();
+            }
+            
+            // Setup search
+            document.getElementById('searchInput').addEventListener('input', searchGuru);
+        });
+        
+        // =================== FUNGSI DATA GURU ===================
+        function loadGuruRealtime() {
+            db.collection("guru").onSnapshot(snap => {
+                const tbody = document.getElementById('guruTable');
+                tbody.innerHTML = '';
+                allGuruList = [];
+                
+                if (snap.empty) {
+                    tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 40px;">
+                            <div style="color: var(--gray);">
+                                <i class="fas fa-users" style="font-size: 48px; margin-bottom: 15px;"></i>
+                                <p>Belum ada data guru</p>
+                                ${userRole === 'admin' ? 
+                                    '<button class="btn btn-primary" onclick="openModal()" style="margin-top: 10px;">Tambah Guru Pertama</button>' : 
+                                    ''
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                    `;
+                    return;
+                }
+                
+                snap.forEach(doc => {
+                    let g = doc.data(); 
+                    g.id = doc.id;
+                    allGuruList.push(g);
+                    
+                    // Avatar
+                    let avatarHTML = '';
+                    if(g.foto) {
+                        avatarHTML = `<img src="${g.foto}" class="guru-avatar" style="object-fit: cover;">`;
+                    } else {
+                        avatarHTML = `<div class="guru-avatar"><i class="fas fa-user"></i></div>`;
+                    }
+                    
+                    // Badge jabatan
+                    let badgeHTML = '';
+                    if(g.role === 'Wali Kelas') {
+                        badgeHTML = '<span class="badge badge-wali">Wali Kelas</span>';
+                    } else if(g.role === 'Guru Bidang') {
+                        badgeHTML = '<span class="badge badge-bidang">Guru Bidang</span>';
+                    } else {
+                        badgeHTML = '<span class="badge" style="background: #f1f5f9; color: #475569;">Guru</span>';
+                    }
+                    
+                    // Kelas ajar
+                    let kelasHTML = '-';
+                    if(g.kelasAjar && g.kelasAjar.length > 0) {
+                        kelasHTML = `
+                        <div class="kelas-container">
+                            ${g.kelasAjar.map(k => `<span class="badge-kelas">${k}</span>`).join('')}
+                        </div>
+                        `;
+                    }
+                    
+                    // Action buttons (hanya untuk admin)
+                    let actionHTML = '';
+                    if(userRole === 'admin') {
+                        actionHTML = `
+                        <td>
+                            <div class="action-buttons">
+                                <button onclick="editGuru('${g.id}')" class="action-btn edit" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button onclick="hapusGuru('${g.id}')" class="action-btn delete" title="Hapus">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                        `;
+                    } else {
+                        actionHTML = '<td><span style="font-size: 11px; color: var(--gray);">Hanya Admin</span></td>';
+                    }
+                    
+                    tbody.innerHTML += `
+                    <tr>
+                        <td>${avatarHTML}</td>
+                        <td>
+                            <div style="font-weight: 600; color: var(--dark);">${g.nama}</div>
+                            <div style="font-size: 11px; color: var(--gray);">${g.nip || 'Tanpa NIP'}</div>
+                        </td>
+                        <td>
+                            ${badgeHTML}
+                            <div style="font-size: 11px; margin-top: 3px;">${g.mapel || '-'}</div>
+                        </td>
+                        <td>${kelasHTML}</td>
+                        ${actionHTML}
+                    </tr>
+                    `;
+                });
+            }, (error) => {
+                console.error("Error loading guru:", error);
+                document.getElementById('guruTable').innerHTML = `
+                <tr>
+                    <td colspan="5" style="text-align: center; padding: 40px; color: var(--danger);">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>Gagal memuat data guru</p>
+                    </td>
+                </tr>
+                `;
+            });
+        }
+        
+        function loadKelasForModal() {
+            if(userRole !== 'admin') return;
+            
+            db.collection("kelas").orderBy("namaKelas").onSnapshot(snap => {
+                const container = document.getElementById('kelasContainer');
+                container.innerHTML = '';
+                
+                if (snap.empty) {
+                    container.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; color: var(--gray); padding: 20px;">
+                        <i class="fas fa-school"></i>
+                        <p>Belum ada kelas. Tambah kelas terlebih dahulu.</p>
+                    </div>
+                    `;
+                    return;
+                }
+                
+                let kelasArr = [];
+                snap.forEach(doc => {
+                    const data = doc.data();
+                    if (data.namaKelas) {
+                        kelasArr.push(data);
+                    }
+                });
+                
+                // Sort kelas secara alami (1A, 1B, 2A, dll)
+                kelasArr.sort((a,b) => {
+                    const numA = parseInt(a.namaKelas);
+                    const numB = parseInt(b.namaKelas);
+                    if(numA !== numB) return numA - numB;
+                    return a.namaKelas.localeCompare(b.namaKelas);
+                });
+                
+                kelasArr.forEach(k => {
+                    container.innerHTML += `
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="pilihKelas" value="${k.namaKelas}" id="chk_${k.namaKelas}">
+                        <label for="chk_${k.namaKelas}">${k.namaKelas}</label>
+                    </div>
+                    `;
+                });
+            });
+        }
+        
+        // =================== FUNGSI CRUD GURU ===================
+        async function resetAndFillKelas() {
+            if(!confirm("Yakin ingin mereset semua kelas dan mengisi dengan data default?")) return;
+            
+            try {
+                // Hapus semua kelas
+                const snap = await db.collection("kelas").get();
+                const batchDel = db.batch();
+                snap.forEach(doc => batchDel.delete(doc.ref));
+                await batchDel.commit();
+                
+                // Tambah kelas default (1A sampai 6C)
+                const daftarKelas = [
+                    "1A","1B","1C","1D","1E",
+                    "2A","2B","2C","2D","2E",
+                    "3A","3B","3C","3D","3E",
+                    "4A","4B","4C","4D","4E","4F",
+                    "5A","5B","5C","5D","5E",
+                    "6A","6B","6C","6D","6E"
+                ];
+                
+                let batchAdd = db.batch();
+                daftarKelas.forEach(nama => {
+                    let ref = db.collection("kelas").doc();
+                    let tingkat = nama.charAt(0);
+                    batchAdd.set(ref, {
+                        namaKelas: nama,
+                        tingkat: tingkat,
+                        waliKelas: "",
+                        kapasitas: 32,
+                        laki: 0,
+                        perempuan: 0
+                    });
+                });
+                
+                await batchAdd.commit();
+                alert("✅ BERHASIL! 30 Kelas telah ditambahkan.");
+            } catch (error) {
+                console.error("Error reset kelas:", error);
+                alert("❌ Gagal reset kelas: " + error.message);
+            }
+        }
+        
+        function simpanGuru(e) {
+            e.preventDefault();
+            
+            const id = document.getElementById('editId').value;
+            let kelasDipilih = [];
+            document.querySelectorAll('input[name="pilihKelas"]:checked').forEach(c => {
+                kelasDipilih.push(c.value);
+            });
+            
+            const data = {
+                nama: document.getElementById('nama').value,
+                nip: document.getElementById('nip').value,
+                role: document.getElementById('role').value,
+                mapel: document.getElementById('mapel').value,
+                kelasAjar: kelasDipilih,
+                foto: currentFotoBase64 || null,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+            
+            if (id) {
+                // Update
+                db.collection("guru").doc(id).update(data)
+                    .then(() => {
+                        alert("✅ Data guru berhasil diperbarui!");
+                        closeModal();
+                    })
+                    .catch(err => alert("❌ Gagal update: " + err.message));
+            } else {
+                // Add new
+                data.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+                db.collection("guru").add(data)
+                    .then(() => {
+                        alert("✅ Guru baru berhasil ditambahkan!");
+                        closeModal();
+                    })
+                    .catch(err => alert("❌ Gagal tambah: " + err.message));
+            }
+        }
+        
+        function editGuru(id) {
+            const g = allGuruList.find(x => x.id === id);
+            if (!g) return;
+            
+            document.getElementById('editId').value = id;
+            document.getElementById('modalTitle').textContent = "Edit Data Guru";
+            document.getElementById('nama').value = g.nama || '';
+            document.getElementById('nip').value = g.nip || '';
+            document.getElementById('role').value = g.role || 'Guru Bidang';
+            document.getElementById('mapel').value = g.mapel || '';
+            currentFotoBase64 = g.foto || "";
+            
+            // Set foto preview
+            if(g.foto) {
+                document.getElementById('imgPreview').src = g.foto;
+                document.getElementById('imgPreview').style.display = "block";
+                document.getElementById('avatarPlaceholder').style.display = "none";
+            } else {
+                document.getElementById('imgPreview').style.display = "none";
+                document.getElementById('avatarPlaceholder').style.display = "flex";
+            }
+            
+            // Reset checkbox
+            document.querySelectorAll('input[name="pilihKelas"]').forEach(c => c.checked = false);
+            
+            // Set checkbox yang dipilih
+            if (g.kelasAjar && g.kelasAjar.length > 0) {
+                setTimeout(() => {
+                    g.kelasAjar.forEach(k => {
+                        let chk = document.getElementById('chk_' + k);
+                        if (chk) chk.checked = true;
+                    });
+                }, 500);
+            }
+            
+            document.getElementById('guruModal').style.display = 'flex';
+        }
+        
+        function hapusGuru(id) {
+            if(!confirm('Apakah Anda yakin ingin menghapus data guru ini?')) return;
+            
+            db.collection("guru").doc(id).delete()
+                .then(() => alert("✅ Data guru berhasil dihapus!"))
+                .catch(err => alert("❌ Gagal hapus: " + err.message));
+        }
+        
+        // =================== FUNGSI MODAL ===================
+        function openModal() {
+            document.getElementById('modalTitle').textContent = "Tambah Data Guru";
+            document.getElementById('editId').value = "";
+            document.querySelector('form').reset();
+            document.getElementById('imgPreview').style.display = "none";
+            document.getElementById('avatarPlaceholder').style.display = "flex";
+            currentFotoBase64 = "";
+            
+            // Reset checkbox
+            document.querySelectorAll('input[name="pilihKelas"]').forEach(c => c.checked = false);
+            
+            document.getElementById('guruModal').style.display = 'flex';
+        }
+        
+        function closeModal() {
+            document.getElementById('guruModal').style.display = 'none';
+        }
+        
+        // =================== FUNGSI BANTUAN ===================
+        function previewFoto(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                currentFotoBase64 = event.target.result;
+                document.getElementById('imgPreview').src = currentFotoBase64;
+                document.getElementById('imgPreview').style.display = "block";
+                document.getElementById('avatarPlaceholder').style.display = "none";
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        function cekRole() {
+            const role = document.getElementById('role').value;
+            if(role === 'Wali Kelas' || role === 'Guru Kelas') {
+                document.getElementById('mapel').value = 'Guru Kelas';
+                document.getElementById('mapel').readOnly = true;
+            } else {
+                document.getElementById('mapel').value = '';
+                document.getElementById('mapel').readOnly = false;
+            }
+        }
+        
+        function searchGuru() {
+            const term = document.getElementById('searchInput').value.toLowerCase();
+            const rows = document.querySelectorAll('#guruTable tr');
+            
+            rows.forEach(row => {
+                if (row.rowIndex === 0) return; // Skip header
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(term) ? '' : 'none';
+            });
+        }
+        
+        function logout() {
+            firebase.auth().signOut().then(() => {
+                localStorage.clear();
+                window.location.href = 'login.html';
+            });
+        }
+        
+        // =================== KEYBOARD SHORTCUTS ===================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+            if (e.ctrlKey && e.key === 'f') {
+                e.preventDefault();
+                document.getElementById('searchInput').focus();
+            }
+            if (e.ctrlKey && e.key === 'n' && userRole === 'admin') {
+                e.preventDefault();
+                openModal();
+            }
+        });
+    </script>
+</body>
+</html>
+[file content end]

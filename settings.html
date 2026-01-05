@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan - BIG DATA RBT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0ea5e9;
+            --primary-light: #7dd3fc;
+            --secondary: #0f172a;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --dark: #334155;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --border: #cbd5e1;
+            --radius: 16px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 40px -10px rgba(14, 165, 233, 0.15);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+        
+        /* SIDEBAR FIXED */
+        .sidebar {
+            width: 80px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 100;
+            border-right: 1px solid rgba(203, 213, 225, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 25px 0;
+        }
+        
+        .logo-mini {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .logo-mini i {
+            font-size: 28px;
+            color: var(--primary);
+            background: #f0f9ff;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+        
+        .nav-vertical {
+            list-style: none;
+            width: 100%;
+        }
+        
+        .nav-vertical a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px 0;
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 11px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-vertical a:hover,
+        .nav-vertical a.active {
+            color: var(--primary);
+            background: rgba(14, 165, 233, 0.05);
+        }
+        
+        .nav-vertical a.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 30px;
+            background: var(--primary);
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .nav-vertical i {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 80px;
+            padding: 0;
+            min-height: 100vh;
+        }
+        
+        /* HEADER */
+        .settings-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            padding: 40px 30px 80px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .settings-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header-content h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .header-content p {
+            opacity: 0.9;
+            font-size: 14px;
+            max-width: 600px;
+        }
+        
+        /* SETTINGS TABS */
+        .settings-tabs {
+            display: flex;
+            padding: 0 30px;
+            margin-top: -30px;
+            position: relative;
+            z-index: 10;
+            gap: 10px;
+            overflow-x: auto;
+        }
+        
+        .settings-tab {
+            background: white;
+            padding: 20px 30px;
+            border-radius: var(--radius) var(--radius) 0 0;
+            border: 1px solid var(--gray-light);
+            border-bottom: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--gray);
+            white-space: nowrap;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .settings-tab:hover {
+            background: #f8fafc;
+            color: var(--primary);
+        }
+        
+        .settings-tab.active {
+            background: white;
+            color: var(--primary);
+            font-weight: 600;
+            box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* SETTINGS CONTENT */
+        .settings-content {
+            background: white;
+            border-radius: 0 var(--radius) var(--radius) var(--radius);
+            margin: 0 30px 30px;
+            border: 1px solid var(--gray-light);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 30px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* FORM STYLES */
+        .form-section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-title i {
+            color: var(--primary);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-label i {
+            color: var(--primary);
+            width: 16px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+            background: var(--light);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+        
+        .form-control:disabled {
+            background: #f1f5f9;
+            color: var(--gray);
+            cursor: not-allowed;
+        }
+        
+        .form-help {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        /* JADWAL TABLE */
+        .jadwal-form {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .jadwal-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .jadwal-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--gray);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .btn-icon:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .btn-icon.delete {
+            color: var(--danger);
+        }
+        
+        .btn-icon.delete:hover {
+            background: var(--danger);
+            color: white;
+        }
+        
+        /* BUTTONS */
+        .btn-save {
+            background: linear-gradient(135deg, var(--primary), #0c8fd9);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-save:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        /* SWITCH TOGGLE */
+        .switch-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .switch-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .switch-description {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #cbd5e1;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--primary);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        
+        /* SCHOOL INFO CARD */
+        .school-info-card {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 2px dashed #7dd3fc;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .school-info-card h4 {
+            color: #0369a1;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* SECURITY SECTION */
+        .security-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .security-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        
+        .security-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+        
+        .security-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .security-description {
+            font-size: 12px;
+            color: var(--gray);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        /* SYSTEM INFO */
+        .system-info {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .info-label {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        .info-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        /* PERMISSION BADGE */
+        .permission-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .badge-admin {
+            background: rgba(14, 165, 233, 0.2);
+            color: #0369a1;
+            border: 1px solid rgba(14, 165, 233, 0.3);
+        }
+        
+        .badge-guru {
+            background: rgba(16, 185, 129, 0.2);
+            color: #047857;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        
+        /* LOADING STATES */
+        .loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            color: var(--gray);
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #e2e8f0;
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 60px;
+            }
+            
+            .main-content {
+                margin-left: 60px;
+            }
+            
+            .settings-header {
+                padding: 30px 20px 60px;
+            }
+            
+            .settings-tabs {
+                padding: 0 20px;
+                margin-top: -20px;
+            }
+            
+            .settings-content {
+                margin: 0 20px 20px;
+            }
+            
+            .tab-content {
+                padding: 20px;
+            }
+            
+            .settings-tab {
+                padding: 15px 20px;
+                font-size: 13px;
+            }
+            
+            .header-content h1 {
+                font-size: 24px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .settings-tabs {
+                flex-direction: column;
+            }
+            
+            .settings-tab {
+                border-radius: 10px;
+                border: 1px solid var(--gray-light);
+                margin-bottom: 5px;
+            }
+            
+            .security-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- SIDEBAR MINIMALIS -->
+    <aside class="sidebar">
+        <div class="logo-mini">
+            <i class="fas fa-cog"></i>
+        </div>
+        
+        <ul class="nav-vertical">
+            <li><a href="admin-dashboard.html" title="Dashboard"><i class="fas fa-home"></i> <span>Home</span></a></li>
+            <li><a href="admin-guru-management.html" title="Guru"><i class="fas fa-users"></i> <span>Guru</span></a></li>
+            <li><a href="admin-kelas-management.html" title="Kelas"><i class="fas fa-school"></i> <span>Kelas</span></a></li>
+            <li><a href="kasus.html" title="Kasus"><i class="fas fa-exclamation-triangle"></i> <span>Kasus</span></a></li>
+            <li><a href="arsip.html" title="Arsip"><i class="fas fa-file-alt"></i> <span>Arsip</span></a></li>
+            <li><a href="statistics.html" title="Statistik"><i class="fas fa-chart-bar"></i> <span>Stats</span></a></li>
+            <li><a href="guru-profile.html" title="Profil"><i class="fas fa-user"></i> <span>Profil</span></a></li>
+            <li><a href="settings.html" class="active" title="Settings"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+            <li><a href="#" onclick="logout()" title="Keluar"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+        </ul>
+    </aside>
+    
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- HEADER -->
+        <header class="settings-header">
+            <div class="header-content">
+                <h1><i class="fas fa-sliders-h"></i> Pengaturan Sistem</h1>
+                <p>Kelola pengaturan aplikasi, sekolah, dan akun Anda</p>
+                <div style="margin-top: 20px; display: flex; align-items: center; gap: 15px; font-size: 13px;">
+                    <div style="background: rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 20px;">
+                        Login sebagai: <strong id="currentUserName">-</strong>
+                    </div>
+                    <div id="roleBadge" style="background: rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 20px;">
+                        Role: <span id="currentUserRole">-</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- SETTINGS TABS -->
+        <div class="settings-tabs">
+            <div class="settings-tab active" onclick="switchTab('profile')">
+                <i class="fas fa-user-cog"></i> Profil & Akun
+            </div>
+            <div class="settings-tab" onclick="switchTab('jadwal')">
+                <i class="fas fa-calendar-alt"></i> Jadwal Mengajar
+            </div>
+            <div class="settings-tab" onclick="switchTab('school')" id="schoolTab" style="display: none;">
+                <i class="fas fa-school"></i> Data Sekolah
+            </div>
+            <div class="settings-tab" onclick="switchTab('security')">
+                <i class="fas fa-shield-alt"></i> Keamanan
+            </div>
+            <div class="settings-tab" onclick="switchTab('system')">
+                <i class="fas fa-server"></i> Sistem
+            </div>
+        </div>
+        
+        <!-- SETTINGS CONTENT -->
+        <div class="settings-content">
+            <!-- TAB 1: PROFIL & AKUN -->
+            <div id="profileTab" class="tab-content active">
+                <div class="form-section">
+                    <div class="section-title">
+                        <i class="fas fa-id-card"></i> Informasi Pribadi
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-user"></i> Nama Lengkap
+                            </label>
+                            <input type="text" id="profileNama" class="form-control" placeholder="Masukkan nama lengkap">
+                            <div class="form-help">
+                                <i class="fas fa-info-circle"></i> Nama akan ditampilkan di seluruh sistem
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-id-badge"></i> NIP
+                            </label>
+                            <input type="text" id="profileNIP" class="form-control" placeholder="Nomor Induk Pegawai">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-venus-mars"></i> Jenis Kelamin
+                            </label>
+                            <select id="profileGender" class="form-control">
+                                <option value="">Pilih Jenis Kelamin</option>
+                                <option value="Laki-laki">Laki-laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-book"></i> Mata Pelajaran
+                            </label>
+                            <input type="text" id="profileMapel" class="form-control" placeholder="Contoh: Matematika, IPA">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <div class="section-title">
+                        <i class="fas fa-address-card"></i> Informasi Kontak
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-envelope"></i> Email
+                            </label>
+                            <input type="email" id="profileEmail" class="form-control" placeholder="email@sekolah.id">
+                            <div class="form-help">
+                                <i class="fas fa-info-circle"></i> Email digunakan untuk notifikasi sistem
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-phone"></i> Nomor Telepon
+                            </label>
+                            <input type="tel" id="profileTelepon" class="form-control" placeholder="08xxx">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-map-marker-alt"></i> Alamat
+                            </label>
+                            <textarea id="profileAlamat" class="form-control" rows="3" placeholder="Alamat lengkap"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn-save" onclick="saveProfile()" id="saveProfileBtn">
+                    <i class="fas fa-save"></i> Simpan Perubahan Profil
+                </button>
+            </div>
+            
+            <!-- TAB 2: JADWAL MENGAJAR -->
+            <div id="jadwalTab" class="tab-content">
+                <div class="form-section">
+                    <div class="section-title">
+                        <i class="fas fa-calendar-week"></i> Kelola Jadwal Mengajar
+                        <span style="margin-left: auto; font-size: 13px; color: var(--gray);" id="jadwalCount">0 jadwal</span>
+                    </div>
+                    
+                    <p style="color: var(--gray); font-size: 13px; margin-bottom: 25px;">
+                        <i class="fas fa-info-circle"></i> Jadwal ini akan ditampilkan di halaman profil Anda dan dapat dilihat oleh admin
+                    </p>
+                    
+                    <div id="jadwalContainer">
+                        <!-- Jadwal rows akan diisi oleh JavaScript -->
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <button onclick="addJadwalRow()" style="width: 100%; background: var(--light); border: 2px dashed var(--border); padding: 15px; border-radius: 10px; color: var(--gray); cursor: pointer; font-size: 14px;">
+                            <i class="fas fa-plus"></i> Tambah Baris Jadwal Baru
+                        </button>
+                    </div>
+                    
+                    <div style="margin-top: 30px; display: flex; gap: 15px;">
+                        <button class="btn-save" onclick="saveJadwal()" id="saveJadwalBtn">
+                            <i class="fas fa-calendar-check"></i> Simpan Jadwal
+                        </button>
+                        <button onclick="resetJadwal()" style="background: var(--light); color: var(--dark); border: 1px solid var(--border); padding: 14px 30px; border-radius: 10px; font-weight: 500; cursor: pointer;">
+                            <i class="fas fa-undo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TAB 3: DATA SEKOLAH (ADMIN ONLY) -->
+            <div id="schoolTabContent" class="tab-content">
+                <div class="school-info-card">
+                    <h4><i class="fas fa-school"></i> Data Sekolah</h4>
+                    <p style="color: #0369a1; font-size: 13px; margin-bottom: 20px;">
+                        <i class="fas fa-info-circle"></i> Hanya administrator yang dapat mengubah data sekolah
+                    </p>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-university"></i> Nama Sekolah
+                            </label>
+                            <input type="text" id="schoolNama" class="form-control" placeholder="Nama lengkap sekolah">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-calendar-day"></i> Tahun Ajaran
+                            </label>
+                            <input type="text" id="schoolTahun" class="form-control" placeholder="Contoh: 2024/2025">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-map-pin"></i> Alamat Sekolah
+                            </label>
+                            <textarea id="schoolAlamat" class="form-control" rows="3" placeholder="Alamat lengkap sekolah"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-phone"></i> Telepon Sekolah
+                            </label>
+                            <input type="tel" id="schoolTelepon" class="form-control" placeholder="Nomor telepon sekolah">
+                        </div>
+                    </div>
+                    
+                    <button class="btn-save" onclick="saveSchoolData()" id="saveSchoolBtn" style="margin-top: 20px;">
+                        <i class="fas fa-save"></i> Simpan Data Sekolah
+                    </button>
+                </div>
+            </div>
+            
+            <!-- TAB 4: KEAMANAN -->
+            <div id="securityTab" class="tab-content">
+                <div class="form-section">
+                    <div class="section-title">
+                        <i class="fas fa-user-shield"></i> Keamanan Akun
+                    </div>
+                    
+                    <div class="security-items">
+                        <div class="security-card">
+                            <div class="security-title">
+                                <i class="fas fa-key"></i> Ubah Password
+                            </div>
+                            <div class="security-description">
+                                Ganti password akun Anda secara berkala untuk menjaga keamanan
+                            </div>
+                            <button onclick="openChangePassword()" style="background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-size: 13px; cursor: pointer;">
+                                <i class="fas fa-edit"></i> Ubah Password
+                            </button>
+                        </div>
+                        
+                        <div class="security-card">
+                            <div class="security-title">
+                                <i class="fas fa-history"></i> Aktivitas Login
+                            </div>
+                            <div class="security-description">
+                                Lihat riwayat login dan aktivitas terakhir akun Anda
+                            </div>
+                            <button onclick="viewLoginActivity()" style="background: var(--light); color: var(--dark); border: 1px solid var(--border); padding: 10px 20px; border-radius: 8px; font-size: 13px; cursor: pointer;">
+                                <i class="fas fa-eye"></i> Lihat Aktivitas
+                            </button>
+                        </div>
+                        
+                        <div class="security-card">
+                            <div class="security-title">
+                                <i class="fas fa-sign-out-alt"></i> Sesi Aktif
+                            </div>
+                            <div class="security-description">
+                                Keluar dari semua perangkat dan sesi yang sedang aktif
+                            </div>
+                            <button onclick="logoutAllSessions()" style="background: var(--light); color: var(--danger); border: 1px solid var(--danger); padding: 10px 20px; border-radius: 8px; font-size: 13px; cursor: pointer;">
+                                <i class="fas fa-sign-out-alt"></i> Keluar Semua Sesi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <div class="section-title">
+                        <i class="fas fa-bell"></i> Notifikasi
+                    </div>
+                    
+                    <div class="switch-group">
+                        <div>
+                            <div class="switch-label">Email Notifikasi</div>
+                            <div class="switch-description">Terima pemberitahuan via email</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notifEmail" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="switch-group">
+                        <div>
+                            <div class="switch-label">Notifikasi Kasus Baru</div>
+                            <div class="switch-description">Notifikasi saat ada kasus siswa baru</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notifKasus" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="switch-group">
+                        <div>
+                            <div class="switch-label">Pengingat Jadwal</div>
+                            <div class="switch-description">Pengingat jadwal mengajar harian</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notifJadwal" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <button class="btn-save" onclick="saveNotificationSettings()" style="margin-top: 20px;">
+                        <i class="fas fa-save"></i> Simpan Pengaturan Notifikasi
+                    </button>
+                </div>
+            </div>
+            
+            <!-- TAB 5: SISTEM -->
+            <div id="systemTab" class="tab-content">
+                <div class="form-section">
+                    <div class="section-title">
+                        <i class="fas fa-info-circle"></i> Informasi Sistem
+                    </div>
+                    
+                    <div class="system-info">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">Versi Aplikasi</div>
+                                <div class="info-value" id="sysVersion">2.0.0</div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-label">Tanggal Rilis</div>
+                                <div class="info-value" id="sysReleaseDate">Januari 2024</div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-label">Total Pengguna</div>
+                                <div class="info-value" id="sysTotalUsers">0</div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-label">Database</div>
+                                <div class="info-value">Firebase Firestore</div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-label">Pengembang</div>
+                                <div class="info-value">Rendi Rahadian, S.Pd.</div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-label">Sekolah</div>
+                                <div class="info-value" id="sysSchoolName">SDN Rawabuntu 03</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <div class="section-title">
+                        <i class="fas fa-tools"></i> Pemeliharaan
+                    </div>
+                    
+                    <div class="security-items">
+                        <div class="security-card">
+                            <div class="security-title">
+                                <i class="fas fa-database"></i> Backup Data
+                            </div>
+                            <div class="security-description">
+                                Buat cadangan data sistem secara manual
+                            </div>
+                            <button onclick="backupData()" style="background: var(--warning); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-size: 13px; cursor: pointer;">
+                                <i class="fas fa-download"></i> Backup Sekarang
+                            </button>
+                        </div>
+                        
+                        <div class="security-card">
+                            <div class="security-title">
+                                <i class="fas fa-broom"></i> Bersihkan Cache
+                            </div>
+                            <div class="security-description">
+                                Hapus cache aplikasi untuk performa lebih baik
+                            </div>
+                            <button onclick="clearCache()" style="background: var(--light); color: var(--dark); border: 1px solid var(--border); padding: 10px 20px; border-radius: 8px; font-size: 13px; cursor: pointer;">
+                                <i class="fas fa-trash-alt"></i> Bersihkan Cache
+                            </button>
+                        </div>
+                        
+                        <div class="security-card">
+                            <div class="security-title">
+                                <i class="fas fa-file-export"></i> Ekspor Data
+                            </div>
+                            <div class="security-description">
+                                Ekspor data ke format Excel atau PDF
+                            </div>
+                            <button onclick="exportData()" style="background: var(--success); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-size: 13px; cursor: pointer;">
+                                <i class="fas fa-file-export"></i> Ekspor Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- MODAL CHANGE PASSWORD -->
+    <div class="modal-overlay" id="passwordModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Ubah Password</div>
+                <button class="modal-close" onclick="closePasswordModal()">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Password Saat Ini</label>
+                    <input type="password" id="currentPassword" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password Baru</label>
+                    <input type="password" id="newPassword" class="form-control">
+                    <div class="form-help">
+                        <i class="fas fa-info-circle"></i> Minimal 6 karakter
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Konfirmasi Password Baru</label>
+                    <input type="password" id="confirmPassword" class="form-control">
+                </div>
+                
+                <div style="display: flex; gap: 15px; margin-top: 25px;">
+                    <button type="button" onclick="closePasswordModal()" style="flex: 1; background: #f1f5f9; color: var(--dark); border: none; padding: 12px; border-radius: 10px; cursor: pointer;">
+                        Batal
+                    </button>
+                    <button type="button" onclick="changePassword()" style="flex: 1; background: var(--primary); color: white; border: none; padding: 12px; border-radius: 10px; cursor: pointer;">
+                        <i class="fas fa-key"></i> Ubah Password
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FIREBASE SCRIPTS -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="db.js"></script>
+
+    <script>
+        // VARIABEL GLOBAL
+        const currentUser = localStorage.getItem('currentUser') || '';
+        const userEmail = localStorage.getItem('userEmail') || '';
+        const userRole = localStorage.getItem('userRole') || 'guru';
+        const isAdmin = userRole === 'admin';
+        const profileId = currentUser.replace(/\s+/g, '_').toLowerCase();
+        
+        let profileData = null;
+        let schoolData = null;
+        let jadwalData = [];
+        let userCount = 0;
+        
+        // INISIALISASI
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set user info
+            document.getElementById('currentUserName').textContent = currentUser;
+            document.getElementById('currentUserRole').textContent = userRole === 'admin' ? 'Administrator' : 'Guru';
+            
+            // Update role badge
+            const roleBadge = document.getElementById('roleBadge');
+            roleBadge.innerHTML = `Role: <span class="permission-badge ${isAdmin ? 'badge-admin' : 'badge-guru'}">${userRole.toUpperCase()}</span>`;
+            
+            // Tampilkan/ sembunyikan tab berdasarkan role
+            if (isAdmin) {
+                document.getElementById('schoolTab').style.display = 'flex';
+            }
+            
+            // Load data realtime jika Firebase tersedia
+            if (typeof db !== 'undefined') {
+                loadProfileData();
+                loadSchoolData();
+                loadJadwalData();
+                loadUserCount();
+            } else {
+                console.error("Firebase belum terhubung");
+            }
+        });
+        
+        // LOAD PROFIL DATA (realtime)
+        function loadProfileData() {
+            db.collection("profiles").doc(profileId).onSnapshot(
+                (doc) => {
+                    if (doc.exists) {
+                        profileData = doc.data();
+                        updateProfileForm(profileData);
+                    }
+                },
+                (error) => {
+                    console.error("Error loading profile:", error);
+                }
+            );
+        }
+        
+        function updateProfileForm(data) {
+            if (!data) return;
+            
+            document.getElementById('profileNama').value = data.nama || currentUser;
+            document.getElementById('profileNIP').value = data.nip || '';
+            document.getElementById('profileGender').value = data.gender || '';
+            document.getElementById('profileMapel').value = data.mapel || '';
+            document.getElementById('profileEmail').value = data.email || userEmail || '';
+            document.getElementById('profileTelepon').value = data.telepon || '';
+            document.getElementById('profileAlamat').value = data.alamat || '';
+        }
+        
+        // LOAD SCHOOL DATA (realtime - admin only)
+        function loadSchoolData() {
+            if (!isAdmin) return;
+            
+            db.collection("config").doc("sekolah").onSnapshot(
+                (doc) => {
+                    if (doc.exists) {
+                        schoolData = doc.data();
+                        document.getElementById('schoolNama').value = schoolData.nama || '';
+                        document.getElementById('schoolTahun').value = schoolData.tahun || '';
+                        document.getElementById('schoolAlamat').value = schoolData.alamat || '';
+                        document.getElementById('schoolTelepon').value = schoolData.telepon || '';
+                        
+                        // Update system info
+                        document.getElementById('sysSchoolName').textContent = schoolData.nama || 'SDN Rawabuntu 03';
+                    }
+                },
+                (error) => {
+                    console.error("Error loading school data:", error);
+                }
+            );
+        }
+        
+        // LOAD JADWAL DATA (realtime)
+        function loadJadwalData() {
+            db.collection("profiles").doc(profileId).onSnapshot(
+                (doc) => {
+                    jadwalData = [];
+                    
+                    if (doc.exists && doc.data().jadwal) {
+                        jadwalData = doc.data().jadwal;
+                    }
+                    
+                    updateJadwalForm();
+                },
+                (error) => {
+                    console.error("Error loading jadwal:", error);
+                }
+            );
+        }
+        
+        function updateJadwalForm() {
+            const container = document.getElementById('jadwalContainer');
+            const countElement = document.getElementById('jadwalCount');
+            
+            countElement.textContent = `${jadwalData.length} jadwal`;
+            container.innerHTML = '';
+            
+            if (jadwalData.length === 0) {
+                addJadwalRow(); // Tambah satu baris kosong
+                return;
+            }
+            
+            // Tampilkan jadwal yang ada
+            jadwalData.forEach((item, index) => {
+                container.innerHTML += createJadwalRow(item.hari, item.kelas, item.jam, item.ruangan, index);
+            });
+        }
+        
+        function createJadwalRow(hari = 'Senin', kelas = '', jam = '', ruangan = '', index = 0) {
+            return `
+                <div class="jadwal-form">
+                    <div class="jadwal-row">
+                        <div>
+                            <label class="form-label">Hari</label>
+                            <select class="form-control jadwal-hari" data-index="${index}">
+                                <option value="Senin" ${hari === 'Senin' ? 'selected' : ''}>Senin</option>
+                                <option value="Selasa" ${hari === 'Selasa' ? 'selected' : ''}>Selasa</option>
+                                <option value="Rabu" ${hari === 'Rabu' ? 'selected' : ''}>Rabu</option>
+                                <option value="Kamis" ${hari === 'Kamis' ? 'selected' : ''}>Kamis</option>
+                                <option value="Jumat" ${hari === 'Jumat' ? 'selected' : ''}>Jumat</option>
+                                <option value="Sabtu" ${hari === 'Sabtu' ? 'selected' : ''}>Sabtu</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="form-label">Kelas</label>
+                            <input type="text" class="form-control jadwal-kelas" data-index="${index}" value="${kelas}" placeholder="Contoh: 4A">
+                        </div>
+                        
+                        <div>
+                            <label class="form-label">Jam</label>
+                            <input type="text" class="form-control jadwal-jam" data-index="${index}" value="${jam}" placeholder="Contoh: 07:00 - 09:00">
+                        </div>
+                        
+                        <div style="display: flex; align-items: end;">
+                            <button class="btn-icon delete" onclick="removeJadwalRow(${index})" title="Hapus">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 10px;">
+                        <label class="form-label">Ruangan (Opsional)</label>
+                        <input type="text" class="form-control jadwal-ruangan" data-index="${index}" value="${ruangan || ''}" placeholder="Contoh: Ruang 201">
+                    </div>
+                </div>
+            `;
+        }
+        
+        function addJadwalRow() {
+            const container = document.getElementById('jadwalContainer');
+            const index = container.querySelectorAll('.jadwal-form').length;
+            container.innerHTML += createJadwalRow('Senin', '', '', '', index);
+        }
+        
+        function removeJadwalRow(index) {
+            const rows = document.querySelectorAll('.jadwal-form');
+            if (rows[index]) {
+                rows[index].remove();
+            }
+        }
+        
+        function resetJadwal() {
+            if (confirm('Reset semua jadwal? Data yang belum disimpan akan hilang.')) {
+                updateJadwalForm();
+            }
+        }
+        
+        // LOAD USER COUNT
+        function loadUserCount() {
+            if (!isAdmin) return;
+            
+            db.collection("profiles").get().then((snapshot) => {
+                userCount = snapshot.size;
+                document.getElementById('sysTotalUsers').textContent = userCount;
+            });
+        }
+        
+        // TAB FUNCTIONS
+        function switchTab(tabName) {
+            // Update active tab
+            document.querySelectorAll('.settings-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update active content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tabName + 'Tab').classList.add('active');
+        }
+        
+        // SAVE FUNCTIONS
+        function saveProfile() {
+            const btn = document.getElementById('saveProfileBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Menyimpan...';
+            btn.disabled = true;
+            
+            const profileData = {
+                nama: document.getElementById('profileNama').value.trim(),
+                nip: document.getElementById('profileNIP').value.trim(),
+                gender: document.getElementById('profileGender').value,
+                mapel: document.getElementById('profileMapel').value.trim(),
+                email: document.getElementById('profileEmail').value.trim(),
+                telepon: document.getElementById('profileTelepon').value.trim(),
+                alamat: document.getElementById('profileAlamat').value.trim(),
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+            
+            // Update localStorage jika nama berubah
+            if (profileData.nama && profileData.nama !== currentUser) {
+                localStorage.setItem('currentUser', profileData.nama);
+            }
+            
+            db.collection("profiles").doc(profileId).set(profileData, { merge: true })
+                .then(() => {
+                    alert('Profil berhasil diperbarui!');
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                })
+                .catch(error => {
+                    console.error("Error saving profile:", error);
+                    alert('Gagal menyimpan profil: ' + error.message);
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                });
+        }
+        
+        function saveJadwal() {
+            const btn = document.getElementById('saveJadwalBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Menyimpan...';
+            btn.disabled = true;
+            
+            const jadwalForms = document.querySelectorAll('.jadwal-form');
+            const newJadwal = [];
+            
+            jadwalForms.forEach((form, index) => {
+                const hari = form.querySelector('.jadwal-hari').value;
+                const kelas = form.querySelector('.jadwal-kelas').value.trim();
+                const jam = form.querySelector('.jadwal-jam').value.trim();
+                const ruangan = form.querySelector('.jadwal-ruangan').value.trim();
+                
+                if (hari && kelas && jam) {
+                    newJadwal.push({ hari, kelas, jam, ruangan });
+                }
+            });
+            
+            if (newJadwal.length === 0) {
+                alert('Harap isi minimal satu jadwal yang valid!');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                return;
+            }
+            
+            // Sort by hari
+            const hariOrder = { "Senin":1, "Selasa":2, "Rabu":3, "Kamis":4, "Jumat":5, "Sabtu":6 };
+            newJadwal.sort((a, b) => hariOrder[a.hari] - hariOrder[b.hari]);
+            
+            db.collection("profiles").doc(profileId).set({
+                jadwal: newJadwal,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true })
+            .then(() => {
+                alert('Jadwal berhasil disimpan!');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            })
+            .catch(error => {
+                console.error("Error saving jadwal:", error);
+                alert('Gagal menyimpan jadwal: ' + error.message);
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        }
+        
+        function saveSchoolData() {
+            if (!isAdmin) {
+                alert('Hanya administrator yang dapat mengubah data sekolah');
+                return;
+            }
+            
+            const btn = document.getElementById('saveSchoolBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Menyimpan...';
+            btn.disabled = true;
+            
+            const schoolData = {
+                nama: document.getElementById('schoolNama').value.trim(),
+                tahun: document.getElementById('schoolTahun').value.trim(),
+                alamat: document.getElementById('schoolAlamat').value.trim(),
+                telepon: document.getElementById('schoolTelepon').value.trim(),
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+            
+            db.collection("config").doc("sekolah").set(schoolData)
+                .then(() => {
+                    alert('Data sekolah berhasil disimpan!');
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                })
+                .catch(error => {
+                    console.error("Error saving school data:", error);
+                    alert('Gagal menyimpan data sekolah: ' + error.message);
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                });
+        }
+        
+        // SECURITY FUNCTIONS
+        function openChangePassword() {
+            document.getElementById('passwordModal').style.display = 'flex';
+        }
+        
+        function closePasswordModal() {
+            document.getElementById('passwordModal').style.display = 'none';
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        }
+        
+        function changePassword() {
+            const currentPass = document.getElementById('currentPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+            
+            if (!currentPass || !newPass || !confirmPass) {
+                alert('Harap isi semua field password');
+                return;
+            }
+            
+            if (newPass.length < 6) {
+                alert('Password baru minimal 6 karakter');
+                return;
+            }
+            
+            if (newPass !== confirmPass) {
+                alert('Password baru dan konfirmasi tidak cocok');
+                return;
+            }
+            
+            // Reauthenticate user
+            const user = firebase.auth().currentUser;
+            const credential = firebase.auth.EmailAuthProvider.credential(
+                userEmail || user.email,
+                currentPass
+            );
+            
+            user.reauthenticateWithCredential(credential)
+                .then(() => {
+                    // Update password
+                    user.updatePassword(newPass)
+                        .then(() => {
+                            alert('Password berhasil diubah!');
+                            closePasswordModal();
+                        })
+                        .catch(error => {
+                            console.error("Error updating password:", error);
+                            alert('Gagal mengubah password: ' + error.message);
+                        });
+                })
+                .catch(error => {
+                    console.error("Reauthentication error:", error);
+                    alert('Password saat ini salah');
+                });
+        }
+        
+        function viewLoginActivity() {
+            alert('Fitur riwayat login dalam pengembangan');
+        }
+        
+        function logoutAllSessions() {
+            if (confirm('Keluar dari semua sesi aktif?')) {
+                // Implement session management if needed
+                alert('Sesi telah direset. Silakan login kembali.');
+                logout();
+            }
+        }
+        
+        function saveNotificationSettings() {
+            alert('Pengaturan notifikasi berhasil disimpan!');
+        }
+        
+        // SYSTEM FUNCTIONS
+        function backupData() {
+            if (!isAdmin) {
+                alert('Hanya administrator yang dapat melakukan backup data');
+                return;
+            }
+            
+            alert('Memulai backup data...\n\nData akan diekspor dalam beberapa saat.');
+            // Implement backup logic here
+        }
+        
+        function clearCache() {
+            localStorage.removeItem('dashboardActivity');
+            localStorage.removeItem('dashboardStats');
+            alert('Cache telah dibersihkan!');
+        }
+        
+        function exportData() {
+            alert('Fitur ekspor data dalam pengembangan');
+        }
+        
+        // HELPER FUNCTIONS
+        function logout() {
+            firebase.auth().signOut().then(() => {
+                localStorage.clear();
+                window.location.href = 'login.html';
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Kelas - RAWABUNTU 03</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0f172a;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --dark: #334155;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --border: #cbd5e1;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: #f1f5f9; color: var(--dark); display: flex; min-height: 100vh; }
+        
+        /* SIDEBAR KONSISTEN */
+        .sidebar { width: 260px; background: var(--secondary); color: white; padding: 20px 0; position: fixed; height: 100vh; overflow-y: auto; z-index: 100; }
+        .logo { padding: 0 25px 25px; border-bottom: 1px solid #1e293b; margin-bottom: 20px; }
+        .logo h1 { font-size: 20px; font-weight: 700; } 
+        .logo h1 span { color: #38bdf8; }
+        .logo p { font-size: 11px; color: #94a3b8; margin-top: 5px; }
+        
+        .nav-menu { list-style: none; padding: 0 10px; } 
+        .nav-link { display: flex; align-items: center; padding: 12px 20px; color: #94a3b8; text-decoration: none; border-radius: 8px; transition: 0.3s; margin-bottom: 5px; font-size: 14px; cursor: pointer; }
+        .nav-link:hover, .nav-link.active { background-color: #1e293b; color: #38bdf8; transform: translateX(5px); }
+        .nav-link i { margin-right: 12px; width: 20px; text-align: center; }
+        
+         .main-content { 
+    margin-left: 260px; 
+    padding: 30px; 
+    width: calc(100% - 260px); /* Tambahan agar full width */
+    min-height: 100vh;
+}
+        
+        /* HEADER SEKOLAH */
+        .school-header { 
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--dark) 100%); 
+            color: white; 
+            padding: 25px 30px; 
+            border-radius: 16px; 
+            margin-bottom: 30px; 
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        .school-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            transform: translate(50px, -50px);
+        }
+        .school-header h2 { font-size: 24px; font-weight: 700; margin: 0; }
+        .school-header p { opacity: 0.8; font-size: 14px; margin-top: 5px; }
+        
+        .toolbar { 
+            background: white; 
+            padding: 20px; 
+            border-radius: var(--radius); 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            flex-wrap: wrap; 
+            gap: 15px; 
+            margin-bottom: 25px; 
+            border: 1px solid var(--gray-light); 
+            box-shadow: var(--shadow); 
+        }
+        
+        .search-box { flex: 1; max-width: 400px; position: relative; }
+        .search-box input { width: 100%; padding: 10px 15px 10px 40px; border: 1px solid var(--border); border-radius: 8px; outline: none; }
+        .search-box i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--gray); }
+        
+        .btn { padding: 10px 20px; border-radius: 8px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; border: none; transition: 0.3s; font-size: 13px; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-success { background: var(--success); color: white; }
+        .btn-success:hover { background: #0d9665; }
+        .btn-outline { background: white; color: var(--dark); border: 1px solid var(--border); }
+        .btn-outline:hover { background: var(--light); border-color: var(--primary); }
+
+        /* CLASS GRID */
+      .class-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Ubah ukuran minmax */
+    gap: 25px; 
+    width: 100%; /* Pastikan grid memenuhi layar */
+}
+        .class-card { 
+            background: white; 
+            border-radius: 16px; 
+            overflow: hidden; 
+            box-shadow: var(--shadow); 
+            border: 1px solid var(--gray-light); 
+            transition: 0.3s; 
+            position: relative;
+        }
+        .class-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: var(--shadow-lg); 
+        }
+        
+        /* CARD BANNER DENGAN WARNA BERDASARKAN TINGKAT */
+        .card-banner { 
+            height: 70px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            padding: 0 20px; 
+            color: white; 
+            position: relative;
+            overflow: hidden;
+        }
+        .card-banner::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transform: translate(20px, -20px);
+        }
+        
+        /* WARNA UNTUK SETIAP TINGKAT */
+        .tingkat-1 { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .tingkat-2 { background: linear-gradient(135deg, #f97316, #ea580c); }
+        .tingkat-3 { background: linear-gradient(135deg, #eab308, #ca8a04); }
+        .tingkat-4 { background: linear-gradient(135deg, #22c55e, #16a34a); }
+        .tingkat-5 { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .tingkat-6 { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+        
+        .class-title { font-size: 22px; font-weight: 800; letter-spacing: 0.5px; }
+        .class-badge { 
+            background: rgba(255,255,255,0.25); 
+            padding: 4px 12px; 
+            border-radius: 20px; 
+            font-size: 11px; 
+            font-weight: 600; 
+            backdrop-filter: blur(4px);
+        }
+        
+        .card-body { padding: 20px; }
+        .wali-row { margin-bottom: 15px; }
+        .wali-label { font-size: 10px; color: var(--gray); font-weight: bold; text-transform: uppercase; margin-bottom: 5px; }
+        .wali-name { font-weight: 600; color: var(--dark); font-size: 14px; }
+        
+        .stat-row { 
+            display: flex; 
+            justify-content: space-between; 
+            padding-top: 15px; 
+            border-top: 1px dashed var(--gray-light); 
+            margin-top: 15px;
+        }
+        .mini-stat { text-align: center; }
+        .mini-stat span { display: block; font-weight: 700; color: var(--dark); font-size: 16px; }
+        .mini-stat small { font-size: 10px; color: var(--gray); text-transform: uppercase; }
+        
+        .card-footer { 
+            padding: 10px 20px; 
+            background: var(--light); 
+            display: flex; 
+            gap: 10px; 
+            border-top: 1px solid var(--gray-light); 
+        }
+        .btn-action { 
+            flex: 1; 
+            padding: 8px; 
+            background: white; 
+            border: 1px solid var(--border); 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-size: 12px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: 0.2s;
+        }
+        .btn-action:hover { background: #f1f5f9; }
+        .btn-action.edit:hover { color: var(--primary); border-color: var(--primary); }
+        .btn-action.delete:hover { color: var(--danger); border-color: var(--danger); }
+        
+        /* MODAL */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(4px); }
+        .modal-content { background: white; padding: 30px; border-radius: 16px; width: 450px; max-width: 90%; box-shadow: var(--shadow-lg); }
+        .form-group { margin-bottom: 15px; }
+        .form-label { display: block; font-size: 12px; font-weight: 600; color: var(--dark); margin-bottom: 5px; }
+        .form-control { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; outline: none; }
+        .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+        
+        /* COPYRIGHT */
+        .copyright { text-align: center; padding: 20px; color: var(--gray); font-size: 12px; border-top: 1px solid var(--gray-light); margin-top: 30px; background: white; border-radius: var(--radius); }
+        .copyright strong { color: var(--primary); }
+        
+        /* LOADING STATE */
+        .loading-state { text-align: center; padding: 60px 20px; color: var(--gray); }
+        .loading-spinner { width: 40px; height: 40px; border: 3px solid #e2e8f0; border-top: 3px solid var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 15px; }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .sidebar { width: 70px; }
+            .sidebar span, .sidebar p, .logo p { display: none; }
+            .main-content { margin-left: 70px; padding: 20px; }
+        }
+        @media (max-width: 768px) {
+            .toolbar { flex-direction: column; align-items: stretch; }
+            .search-box { max-width: 100%; }
+            .class-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+        }
+        @media (max-width: 480px) {
+            .class-grid { grid-template-columns: 1fr; }
+            .card-footer { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>BIG DATA <span>RBT</span></h1>
+            <p>Portal Khusus Guru</p>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="admin-dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a></li>
+            <li><a href="admin-guru-management.html" class="nav-link"><i class="fas fa-chalkboard-teacher"></i> <span>Guru</span></a></li>
+            <li><a href="admin-kelas-management.html" class="nav-link active"><i class="fas fa-school"></i> <span>Kelas</span></a></li>
+            <li><a href="kasus.html" class="nav-link">
+    <i class="fas fa-exclamation-triangle"></i> 
+    <span>Kasus Siswa</span>
+</a></li>
+            <li><a href="arsip.html" class="nav-link"><i class="fas fa-file-alt"></i> <span>Dokumen</span></a></li>
+            <li><a href="guru-profile.html" class="nav-link"><i class="fas fa-user-circle"></i> <span>Profil Saya</span></a></li>
+            <li><a href="settings.html" class="nav-link"><i class="fas fa-cog"></i> <span>Pengaturan</span></a></li>
+            <li><a href="help.html" class="nav-link"><i class="fas fa-question-circle"></i> <span>Bantuan</span></a></li>
+            <li><a href="#" onclick="logout(); return false;" class="nav-link"><i class="fas fa-sign-out-alt"></i> <span>Keluar</span></a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="school-header">
+            <h2 id="headerNama">UPTD SD NEGERI RAWABUNTU 03</h2>
+            <p id="headerTahun">Memuat data tahun ajaran...</p>
+        </div>
+
+        <div class="toolbar">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchKelas" placeholder="Cari nama kelas...">
+            </div>
+            <button class="btn btn-success admin-only-btn" onclick="openModalAdd()">
+                <i class="fas fa-plus"></i> Tambah Kelas
+            </button>
+        </div>
+
+        <div class="class-grid" id="kelasGrid">
+            <div class="loading-state">
+                <div class="loading-spinner"></div>
+                <p>Memuat data kelas...</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2026 <strong>Rendi Rahadian, S.Pd.</strong> | SDN Rawabuntu 03 Tangerang Selatan</p>
+            <p>Sistem Big Data Sekolah - Modul Manajemen Kelas</p>
+        </div>
+    </main>
+
+    <!-- MODAL TAMBAH/EDIT KELAS -->
+    <div class="modal" id="kelasModal">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 id="modalTitle">Tambah Kelas Baru</h3>
+                <button onclick="closeModalAdd()" style="background: none; border: none; font-size: 20px; color: var(--gray); cursor: pointer;">&times;</button>
+            </div>
+            
+            <form onsubmit="simpanKelas(event)">
+                <input type="hidden" id="editIndex" value="-1">
+                
+                <div class="form-group">
+                    <label class="form-label">Nama Kelas *</label>
+                    <input type="text" id="namaKelas" class="form-control" required placeholder="Contoh: 1A, 2B, 3C">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Tingkat *</label>
+                    <select id="tingkat" class="form-control" required>
+                        <option value="">Pilih Tingkat</option>
+                        <option value="1">Kelas 1</option>
+                        <option value="2">Kelas 2</option>
+                        <option value="3">Kelas 3</option>
+                        <option value="4">Kelas 4</option>
+                        <option value="5">Kelas 5</option>
+                        <option value="6">Kelas 6</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Wali Kelas</label>
+                    <select id="waliKelas" class="form-control">
+                        <option value="">-- Pilih Wali Kelas --</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Kapasitas Siswa *</label>
+                    <input type="number" id="kapasitas" class="form-control" value="32" min="1" max="50" required>
+                    <div style="font-size: 11px; color: var(--gray); margin-top: 5px;">
+                        Jumlah maksimal siswa dalam kelas
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 10px; margin-top: 25px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">
+                        <i class="fas fa-save"></i> Simpan Kelas
+                    </button>
+                    <button type="button" onclick="closeModalAdd()" class="btn btn-outline" style="flex: 1;">
+                        Batal
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+    <script src="db.js"></script>
+
+    <script>
+        // =================== INISIALISASI ===================
+        const userRole = localStorage.getItem('userRole') || 'guru';
+        let dataKelas = [];
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sembunyikan tombol admin jika bukan admin
+            if(userRole !== 'admin') {
+                document.querySelectorAll('.admin-only-btn').forEach(btn => {
+                    btn.style.display = 'none';
+                });
+            }
+            
+            // Load data jika Firebase tersedia
+            if(typeof db !== 'undefined') {
+                loadKelasRealtime();
+                loadInfoSekolah();
+                loadGuruForSelect();
+            }
+            
+            // Setup search
+            document.getElementById('searchKelas').addEventListener('input', filterKelas);
+        });
+        
+        // =================== FUNGSI DATA SEKOLAH ===================
+        function loadInfoSekolah() {
+            db.collection("config").doc("sekolah").onSnapshot(doc => {
+                if(doc.exists) {
+                    const data = doc.data();
+                    document.getElementById('headerNama').textContent = data.nama || "UPTD SD NEGERI RAWABUNTU 03";
+                    document.getElementById('headerTahun').textContent = "Tahun Ajaran: " + (data.tahun || "2024/2025");
+                }
+            });
+        }
+        
+        function loadGuruForSelect() {
+            db.collection("guru").onSnapshot(snap => {
+                const select = document.getElementById('waliKelas');
+                select.innerHTML = '<option value="">-- Pilih Wali Kelas --</option>';
+                
+                snap.forEach(doc => {
+                    const guru = doc.data();
+                    select.innerHTML += `<option value="${guru.nama}">${guru.nama} ${guru.nip ? '(' + guru.nip + ')' : ''}</option>`;
+                });
+            });
+        }
+        
+        // =================== FUNGSI DATA KELAS ===================
+        function loadKelasRealtime() {
+            db.collection("kelas").orderBy("namaKelas").onSnapshot(snap => {
+                const container = document.getElementById('kelasGrid');
+                container.innerHTML = '';
+                dataKelas = [];
+                
+                if (snap.empty) {
+                    container.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px;">
+                        <div style="color: var(--gray); margin-bottom: 20px;">
+                            <i class="fas fa-school" style="font-size: 48px;"></i>
+                        </div>
+                        <h3 style="color: var(--dark); margin-bottom: 10px;">Belum ada data kelas</h3>
+                        <p style="color: var(--gray); margin-bottom: 20px;">Mulai dengan menambahkan kelas pertama</p>
+                        ${userRole === 'admin' ? 
+                            '<button class="btn btn-success" onclick="openModalAdd()"><i class="fas fa-plus"></i> Tambah Kelas Pertama</button>' : 
+                            ''
+                        }
+                    </div>
+                    `;
+                    return;
+                }
+                
+                snap.forEach(doc => {
+                    let k = doc.data(); 
+                    k.id = doc.id;
+                    dataKelas.push(k);
+                    
+                    // Tentukan warna berdasarkan tingkat
+                    const warnaTingkat = `tingkat-${k.tingkat}`;
+                    const badgeWali = k.waliKelas ? 
+                        `<div class="class-badge">Wali: ${k.waliKelas}</div>` : 
+                        `<div class="class-badge" style="background: rgba(255,255,255,0.15);">Belum ada wali</div>`;
+                    
+                    // Tombol aksi (hanya untuk admin)
+                    let footerHTML = '';
+                    if(userRole === 'admin') {
+                        footerHTML = `
+                        <div class="card-footer">
+                            <button class="btn-action edit" onclick="editKelas('${k.id}')">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn-action delete" onclick="hapusKelas('${k.id}')">
+                                <i class="fas fa-trash"></i> Hapus
+                            </button>
+                        </div>
+                        `;
+                    }
+                    
+                    container.innerHTML += `
+                    <div class="class-card">
+                        <div class="card-banner ${warnaTingkat}">
+                            <div class="class-title">${k.namaKelas}</div>
+                            ${badgeWali}
+                        </div>
+                        <div class="card-body">
+                            <div class="wali-row">
+                                <div class="wali-label">WALI KELAS</div>
+                                <div class="wali-name">${k.waliKelas || "<span style='color: var(--gray); font-style: italic;'>Belum ditentukan</span>"}</div>
+                            </div>
+                            <div class="stat-row">
+                                <div class="mini-stat">
+                                    <span>${k.kapasitas || 0}</span>
+                                    <small>Kapasitas</small>
+                                </div>
+                                <div class="mini-stat">
+                                    <span>${k.laki || 0}</span>
+                                    <small>Laki-laki</small>
+                                </div>
+                                <div class="mini-stat">
+                                    <span>${k.perempuan || 0}</span>
+                                    <small>Perempuan</small>
+                                </div>
+                            </div>
+                        </div>
+                        ${footerHTML}
+                    </div>
+                    `;
+                });
+            }, (error) => {
+                console.error("Error loading kelas:", error);
+                document.getElementById('kelasGrid').innerHTML = `
+                <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--danger);">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>Gagal memuat data kelas</p>
+                </div>
+                `;
+            });
+        }
+        
+        function filterKelas() {
+            const term = document.getElementById('searchKelas').value.toLowerCase();
+            const cards = document.querySelectorAll('.class-card');
+            
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(term) ? '' : 'none';
+            });
+        }
+        
+        // =================== FUNGSI CRUD KELAS ===================
+        function simpanKelas(e) {
+            e.preventDefault();
+            
+            const id = document.getElementById('editIndex').value;
+            const data = {
+                namaKelas: document.getElementById('namaKelas').value.toUpperCase(),
+                tingkat: document.getElementById('tingkat').value,
+                waliKelas: document.getElementById('waliKelas').value,
+                kapasitas: parseInt(document.getElementById('kapasitas').value) || 32,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+            
+            if (id === "-1") {
+                // Tambah baru
+                data.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+                data.laki = 0;
+                data.perempuan = 0;
+                
+                db.collection("kelas").add(data)
+                    .then(() => {
+                        alert("✅ Kelas berhasil ditambahkan!");
+                        closeModalAdd();
+                    })
+                    .catch(err => alert("❌ Gagal tambah: " + err.message));
+            } else {
+                // Update
+                db.collection("kelas").doc(id).update(data)
+                    .then(() => {
+                        alert("✅ Kelas berhasil diperbarui!");
+                        closeModalAdd();
+                    })
+                    .catch(err => alert("❌ Gagal update: " + err.message));
+            }
+        }
+        
+        function editKelas(id) {
+            const k = dataKelas.find(x => x.id === id);
+            if (!k) return;
+            
+            document.getElementById('modalTitle').textContent = "Edit Kelas";
+            document.getElementById('editIndex').value = id;
+            document.getElementById('namaKelas').value = k.namaKelas;
+            document.getElementById('tingkat').value = k.tingkat;
+            document.getElementById('waliKelas').value = k.waliKelas || '';
+            document.getElementById('kapasitas').value = k.kapasitas || 32;
+            
+            document.getElementById('kelasModal').style.display = 'flex';
+        }
+        
+        function hapusKelas(id) {
+            if (!confirm('Apakah Anda yakin ingin menghapus kelas ini?')) return;
+            
+            db.collection("kelas").doc(id).delete()
+                .then(() => alert("✅ Kelas berhasil dihapus!"))
+                .catch(err => alert("❌ Gagal hapus: " + err.message));
+        }
+        
+        // =================== FUNGSI MODAL ===================
+        function openModalAdd() {
+            document.getElementById('modalTitle').textContent = "Tambah Kelas Baru";
+            document.getElementById('editIndex').value = "-1";
+            document.querySelector('form').reset();
+            document.getElementById('kapasitas').value = 32;
+            document.getElementById('kelasModal').style.display = 'flex';
+        }
+        
+        function closeModalAdd() {
+            document.getElementById('kelasModal').style.display = 'none';
+        }
+        
+        // =================== FUNGSI UTILITAS ===================
+        function logout() {
+            firebase.auth().signOut().then(() => {
+                localStorage.clear();
+                window.location.href = 'login.html';
+            });
+        }
+        
+        // =================== KEYBOARD SHORTCUTS ===================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModalAdd();
+            }
+            if (e.ctrlKey && e.key === 'f') {
+                e.preventDefault();
+                document.getElementById('searchKelas').focus();
+            }
+            if (e.ctrlKey && e.key === 'n' && userRole === 'admin') {
+                e.preventDefault();
+                openModalAdd();
+            }
+        });
+    </script>
+</body>
+</html>
+[file content end]
